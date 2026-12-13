@@ -216,18 +216,18 @@ body[data-view=intro] .masthead { visibility: hidden; }
 #welcome {
   display: grid; place-items: center; overflow: hidden;
   grid-template: 100% / 100%; /* fixed track so the wider-than-screen wardrobe centres on phones */
-  background: #faedf4 url(moette/v3-wall.jpg?v=20261214) center bottom / cover;
+  background: #f4e6e9;
 }
 #enter {
   position: relative; isolation: isolate; padding: 0; border: 0; background: none;
-  width: max(100vw, min(178.43dvh, 305vw)); aspect-ratio: 1456 / 816;
+  width: max(100vw, min(178.38dvh, 305vw)); aspect-ratio: 1675 / 939;
   --intro-floor: 0px;
   transform-origin: center;
   transform: translateY(calc(var(--intro-floor) * var(--intro-floor-weight,1)))
     scale(var(--intro-scale,1));
 }
 .intro-opening {
-  position: absolute; inset: 15.564% 33.860% 15.809% 34.684%;
+  position: absolute; inset: 13.525% 40.716% 34.399% 40.657%;
   display: block; background: #e0c9d6; perspective: 900px;
 }
 .intro-room { position: absolute; inset: 0; overflow: hidden; }
@@ -243,17 +243,17 @@ body[data-view=intro] .masthead { visibility: hidden; }
 }
 .intro-leaf-left {
   left: 0; transform-origin: left center;
-  background-image: url(moette/midjourney-door-left.png?v=20261214);
+  background-image: url(moette/intro-door-left.png?v=20261214b);
   transform: rotateY(var(--intro-angle,0deg));
 }
 .intro-leaf-right {
   right: 0; transform-origin: right center;
-  background-image: url(moette/midjourney-door-right.png?v=20261214);
+  background-image: url(moette/intro-door-right.png?v=20261214b);
   transform: rotateY(calc(-1 * var(--intro-angle,0deg)));
 }
 .intro-trim {
   position: absolute; inset: 0; pointer-events: none; z-index: -1;
-  background: url(moette/midjourney-wardrobe.png?v=20261214) center / 100% 100%;
+  background: url(moette/intro-frame.png?v=20261214b) center / 100% 100%;
 }
 .spot.letter-object { border-radius: 5px; }
 .spot.letter-object:hover, .spot.letter-object:focus-visible {

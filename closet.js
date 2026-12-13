@@ -829,9 +829,9 @@ $("enter").onclick=async ()=>{
   await $("scene-photo").decode().catch(()=>{});
   $("image-world").style.setProperty("--photo-scale","1.055");
   experience.classList.add("intro-travel");
-  await tween(1430,(t)=>{
-    const swing=smooth(clamp(t/.69,0,1));
-    const approach=smooth(clamp((t-.16)/.84,0,1));
+  await tween(1750,(t)=>{
+    const swing=smooth(clamp((t-.22)/.60,0,1));
+    const approach=smooth(clamp(t/.94,0,1));
     const scale=Math.pow(finish,approach);
     const photoScale=mix(.64,1.055,approach)/scale;
     door.style.setProperty("--intro-angle",mix(0,-105,swing)+"deg");
