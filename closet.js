@@ -1428,19 +1428,36 @@ function letterFx() {
   return fx;
 }
 async function restoreLetterRoom() {
-  if (!letterZoomed) return;
+  if (!letterZoomed || busy) return;
+  setBusy(true);
   letterZoomed=false;
+  const plane=$("image-plane"), world=$("image-world"), photo=$("scene-photo");
+  const wide=new Image();
+  wide.src=rooms[0].photo;
+  await wide.decode().catch(()=>{});
+  const retreat=wide.cloneNode();
+  retreat.className="letter-dive";
+  retreat.alt="";
+  world.append(retreat);
+  retreat.style.opacity="0";
+  retreat.style.transform="scale(1.5)";
+  const quick=reduced.matches;
+  const motion=retreat.animate([
+    {opacity:0,transform:"scale(1.5)",offset:0},
+    {opacity:1,transform:"scale(1.12)",offset:.38},
+    {opacity:1,transform:"scale(1.055)",offset:1}
+  ],{duration:quick?1:1100,easing:"cubic-bezier(.45,.05,.25,1)",fill:"forwards"});
+  await motion.finished.catch(()=>{});
+  photo.src=rooms[0].photo;
+  await photo.decode().catch(()=>{});
+  world.style.setProperty("--photo-origin","50% 49%");
+  world.style.setProperty("--photo-scale","1.055");
+  plane.style.transition="";
+  retreat.remove();
   clearLetterUi();
-  const calm=!busy && view==="room" && !reduced.matches;
-  if (calm) { $("transition").classList.add("flush"); await delay(270); }
-  if (inside===0) {
-    $("scene-photo").src=rooms[0].photo;
-    await $("scene-photo").decode().catch(()=>{});
-  }
   $("room-hotspots").style.visibility="";
   $("room-hotspots").style.opacity="";
-  $("image-plane").style.transition="";
-  if (calm) $("transition").classList.remove("flush");
+  setBusy(false);
 }
 
 function useSpot(action,x,y) {
