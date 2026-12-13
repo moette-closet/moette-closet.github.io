@@ -1043,7 +1043,7 @@ function showLetter() {
     fig.append(image(file,cap),html("figcaption","",`<span class="en">${no}</span>${cap}`));
     looksRow.append(fig);
   });
-  fashion.append(looksRow,html("p","sec-copy","옷장 곳곳에는 이번 시즌 콜렉션 의상이 걸려 있고, 모델 컷과 함께 전시 중이랍니다. 아, 이번 팝업에서는 의상 판매는 하지 않고 있어요. 대신 룩이 가진 매력을 컵케이크에 마음껏 담아 보았어요."));
+  fashion.append(looksRow,html("p","sec-copy","옷장 곳곳에서 이번 시즌 콜렉션 의상을 만나 볼 수 있어요.<br>모델 컷과 함께 전시 중이랍니다. 아, 이번 팝업에서는 의상 판매는 하지 않고 있어요. 대신 룩이 가진 매력을 컵케이크에 마음껏 담아 보았어요."));
 
   const visit=make("section","","letter-sec");
   visit.append(html("div","sec-head",`<span class="num">02</span><div><p class="eyebrow en">Look &amp; Taste</p><h3>이렇게 즐겨 보세요</h3></div>`));
