@@ -1894,3 +1894,31 @@ html body .title-art {
   /* a tight, neutral mauve shadow under the lettering (no pink halo), so the crystal title sits on the page instead of floating */
   filter: saturate(.55) hue-rotate(-40deg) saturate(2.3) brightness(.96) contrast(1.14) drop-shadow(0 1px 1px rgba(104,66,90,.34)) drop-shadow(0 4px 6px rgba(104,66,90,.20));
 }
+
+/* The crystal title catches a few deliberate, quiet points of light. */
+html body .gem-fx i {
+  filter: drop-shadow(0 0 2px rgba(255,255,255,.8)) drop-shadow(0 0 4px rgba(219,143,177,.48)) !important;
+}
+html body .gem-fx i::before {
+  background: linear-gradient(135deg,#fff 6%,#fff5fa 49%,#e7a8c6 100%) !important;
+}
+@keyframes gem-twinkle {
+  0%, 72%, 100% { opacity: 0; transform: scale(.45); }
+  80% { opacity: .9; transform: scale(1); }
+  88% { opacity: .35; transform: scale(.8); }
+}
+
+/* Equal, compact 03 frames on iPad portrait and landscape. */
+@media (min-width: 761px) and (max-width: 1200px) {
+  html body #detail .zero-cards { width: min(100%, 480px); margin-inline: auto; gap: 12px !important; }
+  html body #detail .zero-card:nth-child(n) {
+    box-sizing: border-box; width: 100%; height: 78px !important; min-height: 78px !important;
+    padding: 12px 18px 8px 70px !important;
+    border-width: 0 !important;
+    border-image-width: 48px 22px 16px 64px !important;
+    display: flex !important; flex-direction: column; justify-content: center;
+    overflow: visible !important;
+  }
+  html body #detail .zero-card:nth-child(n) b { margin: 0 0 2px !important; }
+  html body #detail .zero-card:nth-child(n) span { line-height: 1.3 !important; }
+}

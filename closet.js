@@ -954,18 +954,14 @@ function gemSparkle(host,img,art) {
   fx.setAttribute("aria-hidden","true");
   fx.style.setProperty("--gem",`url("moette/${art}")`);
   fx.append(make("span","","gem-shine"));
-  const place=(star)=>{
-    // all around the lettering, a little beyond its edges as well
-    star.style.setProperty("--x",(-6+Math.random()*112).toFixed(1)+"%");
-    star.style.setProperty("--y",(-28+Math.random()*156).toFixed(1)+"%");
-  };
-  for (let i=0;i<9;i++) {
+  const points=[[12,29],[36,12],[68,21],[87,48]];
+  for (let i=0;i<points.length;i++) {
     const star=make("i");
-    star.style.setProperty("--s",(20+Math.random()*20).toFixed(1)+"px");
-    star.style.setProperty("--d",(2.6+Math.random()*2).toFixed(2)+"s");
-    star.style.setProperty("--w",(-Math.random()*4).toFixed(2)+"s");
-    place(star);
-    star.addEventListener("animationiteration",()=>place(star));
+    star.style.setProperty("--x",points[i][0]+"%");
+    star.style.setProperty("--y",points[i][1]+"%");
+    star.style.setProperty("--s",(i===1?13:10)+"px");
+    star.style.setProperty("--d","5.4s");
+    star.style.setProperty("--w",(i*1.3)+"s");
     fx.append(star);
   }
   host.append(fx);
