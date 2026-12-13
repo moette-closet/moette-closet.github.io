@@ -1,0 +1,117 @@
+<!doctype html><html lang="ko"><head><link rel="icon" href="moette/moette.svg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
+<meta name="theme-color" content="#f8f7f5">
+  <meta name="description" content="모에트의 작은 디저트 옷장. 문을 열고, 나만의 컵케이크를 입혀 보세요.">
+  <title>MOETTE Closet</title>
+  
+  <link rel="preload" as="image" href="moette/angelcore-letter.jpg">
+  <link rel="stylesheet" href="closet.css">
+  <script type="module" src="closet.js"></script>
+<script>document.body.dataset.view="intro";</script>
+<main id="experience" class="preload" aria-label="모에트 옷장">
+    <div id="stage" aria-hidden="true"><div id="fallback-stage"><div id="fallback-wall"></div></div></div>
+    <div id="image-world" aria-hidden="true">
+      <div id="image-plane"><img id="scene-photo" src="moette/angelcore-letter.jpg" alt="" fetchpriority="high"></div>
+    </div>
+    <div class="screen-light" aria-hidden="true"></div>
+    <header class="masthead">
+      <button id="home" class="logo-button" type="button" aria-label="모에트 처음으로"><img src="moette/moette.svg" width="420" height="121" alt=""></button>
+      <nav class="utilities" aria-label="공간 도구">
+        <button id="restart" class="chip" type="button" aria-label="처음으로 돌아가기">처음으로</button>
+        <button id="sound" class="chip sound" type="button" aria-pressed="true">Sound on</button>
+        <button id="explore" class="chip" type="button" aria-haspopup="dialog">공간 안내</button>
+      </nav>
+    </header>
+    <section id="welcome" aria-label="모에트 옷장 입구">
+      <button id="enter" type="button" aria-label="모에트 옷장 문 열기">
+        <span class="intro-opening" aria-hidden="true">
+          <span class="intro-room"><img src="moette/angelcore-letter.jpg" alt=""></span>
+          <span class="intro-leaf intro-leaf-left"></span>
+          <span class="intro-leaf intro-leaf-right"></span>
+        </span>
+        <span class="intro-trim" aria-hidden="true"></span>
+        <span class="intro-invite" aria-hidden="true"></span>
+      </button>
+    </section>
+    <section id="hall" hidden aria-labelledby="hall-title">
+      <div class="title-plate"><p id="hall-ko" class="eyebrow"></p><h2 id="hall-title" tabindex="-1"></h2></div>
+      <div class="hall-controls">
+        <button type="button" id="hall-previous" class="round" aria-label="이전 문">‹</button>
+        <button type="button" id="hall-next" class="round" aria-label="다음 문">›</button>
+      </div>
+      <div class="entry-tools">
+        <button class="primary" id="door-enter" type="button">문 열고 들어가기</button>
+        <p>드래그 혹은 스크롤을 통해 다양한 옷장을 구경해 보세요.</p>
+        <nav id="door-index" aria-label="다섯 개의 옷장 문"></nav>
+      </div>
+    </section>
+    <section id="room" hidden aria-labelledby="room-title">
+      <div id="room-hotspots"></div>
+      <div class="room-footer">
+        <div class="room-title">
+          <p class="eyebrow" id="room-ko"></p>
+          <h2 id="room-title" tabindex="-1"></h2>
+          <p id="room-hint"></p>
+        </div>
+        <button class="chip" id="back" type="button">다른 문 둘러보기</button>
+      </div>
+    </section>
+    <div id="transition" aria-hidden="true"></div>
+    <div id="loader" aria-hidden="true">
+      <img src="moette/moette.svg" width="420" height="121" alt="">
+      <span class="loader-line"><i></i></span>
+      <span class="loader-count">000</span>
+    </div>
+  </main>
+  <dialog id="directory" class="panel directory" aria-labelledby="directory-title">
+    <div class="paper"><button class="close" type="button" data-close aria-label="공간 안내 닫기">×</button>
+      <h2 id="directory-title">The closet.</h2>
+      <nav id="directory-list" aria-label="공간 목록"></nav>
+      <div id="space-slot"></div>
+    </div>
+  </dialog>
+  <dialog id="detail" class="panel" aria-labelledby="detail-title">
+    <div class="paper"><button class="close" type="button" data-close aria-label="상세 닫기">×</button>
+      <p id="detail-kicker" class="eyebrow"></p><h2 id="detail-title"></h2><div id="detail-content"></div>
+    </div>
+  </dialog>
+  <dialog id="photo-diary" class="panel diary" aria-labelledby="diary-title">
+    <div class="paper"><button class="close" type="button" data-close aria-label="포토 다이어리 닫기">×</button>
+      <p class="eyebrow en">MOETTE / PHOTO DIARY</p>
+      <h2 id="diary-title">Photo diary.</h2>
+      <section class="booth" aria-labelledby="booth-title">
+        <div class="booth-copy">
+          <p class="eyebrow en">Purikura booth</p>
+          <h3 id="booth-title">프리쿠라를 남겨 보세요</h3>
+          <p>옷장 모양 포토부스에서 오늘의 룩과 함께 프리쿠라를 찍어 보세요. 프레임은 네 가지이고, 한 번 찍으면 두 장을 드려요.</p>
+          <p id="booth-name" class="booth-name en"></p>
+          <div id="booth-frames" class="booth-frames" role="group" aria-label="프레임 고르기"></div>
+          <div class="booth-ctrl"><button id="booth-prev" class="round" type="button" aria-label="이전 프레임">‹</button><button id="diary-pause" class="chip" aria-pressed="false" type="button">멈추기</button><button id="booth-next" class="round" type="button" aria-label="다음 프레임">›</button></div>
+        </div>
+        <div class="booth-stage"><div id="booth-track" class="booth-track"></div></div>
+      </section>
+      <section class="album" aria-labelledby="album-title">
+        <div class="album-head">
+          <div><p class="eyebrow en">Archive</p><h3 id="album-title">아카이브 사진첩</h3></div>
+          <div id="album-tabs" class="album-tabs" role="group" aria-label="사진첩 분류"><button class="chip" type="button" data-tab="model" aria-pressed="true">모델컷</button><button class="chip" type="button" data-tab="guest" aria-pressed="false">방문 후기</button></div>
+        </div>
+        <div id="album-grid" class="album-grid"></div>
+        <p id="album-note" class="gallery-note"></p>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="lightbox" class="panel lightbox" aria-label="사진 크게 보기">
+    <div class="lightbox-body"><button class="close" type="button" data-close aria-label="사진 닫기">×</button>
+      <button id="photo-prev" class="round" type="button" aria-label="이전 사진">‹</button>
+      <img id="lightbox-image" alt="">
+      <button id="photo-next" class="round" type="button" aria-label="다음 사진">›</button>
+    </div>
+  </dialog>
+  <dialog id="atelier" class="panel atelier" aria-labelledby="atelier-title">
+    <div class="atelier-top"><h2 id="atelier-title">The Atelier</h2><a href="dressup.html" target="_blank" rel="noopener">새 창에서 열기</a><button type="button" class="close" data-close aria-label="아틀리에 닫기">×</button></div>
+    <iframe id="dressup" title="모에트 원본 컵케이크 꾸미기" sandbox="allow-scripts allow-same-origin allow-downloads"></iframe>
+  </dialog>
+  <p id="announcement" class="sr-only" aria-live="polite"></p>
+
+
+</body></html>
