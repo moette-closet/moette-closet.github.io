@@ -1,6 +1,6 @@
 @font-face {
   font-family: "MOETTE Pretendard";
-  src: local("Pretendard Regular"), local("Pretendard-Regular"), url(moette/pretendard-ks.woff) format("woff");
+  src: local("Pretendard Regular"), local("Pretendard-Regular"), url(moette/pretendard-ks.woff?v=20261214) format("woff");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -82,11 +82,11 @@ h1,h2 { margin: 0; font: 400 3.3rem/1.12 var(--script); letter-spacing: 0; color
 .traveling .title-plate, .traveling .entry-tools, .traveling .hall-controls { opacity: 0; pointer-events: none; }
 .title-plate,.entry-tools,.hall-controls { transition: opacity .6s var(--silk); }
 .moving .title-plate { opacity: .35; }
-#fallback-stage { background: url(moette/v3-wall.jpg) center bottom / cover repeat-x; }
+#fallback-stage { background: url(moette/v3-wall.jpg?v=20261214) center bottom / cover repeat-x; }
 #fallback-wall { position: absolute; left: 50%; bottom: 2%; display: flex; align-items: flex-end; gap: min(18vw,170px); transform: translate3d(0,0,0); will-change: transform; }
 .fallback-portal { position: relative; width: auto; aspect-ratio: 1122 / 1402; height: 65vh; flex: none; isolation: isolate; }
 .fallback-portal img { position: absolute; inset: 17.6% 21.9% 6.5%; width: 56.2%; height: 75.9%; display: block; object-fit: cover; }
-.fallback-portal::after { content: ""; position: absolute; inset: 0; background: url(moette/v3-door.png) center / 100% 100%; filter: drop-shadow(0 10px 7px #553b5129); }
+.fallback-portal::after { content: ""; position: absolute; inset: 0; background: url(moette/v3-door.png?v=20261214) center / 100% 100%; filter: drop-shadow(0 10px 7px #553b5129); }
 #room-hotspots { pointer-events: none; transform: translate3d(var(--photo-x,0px),var(--photo-y,0px),0); transition: transform .42s cubic-bezier(.2,.65,.25,1); }
 .spot { position: absolute; translate: -50% -50%; pointer-events: auto; display: grid; justify-items: center; gap: 8px; padding: 0; background: transparent; border: 0; white-space: nowrap; }
 .spot i { font: normal 1.65rem/1 var(--serif); border-radius: 50%; width: 53px; height: 53px; display: grid; place-items: center; background: #fff9fb; border: 1px solid #c7a2b8; box-shadow: 0 0 0 7px #fff7fc74,0 9px 26px #5239493c; transition: scale .2s; }
@@ -199,7 +199,7 @@ h1,h2 { margin: 0; font: 400 3.3rem/1.12 var(--script); letter-spacing: 0; color
 }
 .fallback-door-left, .fallback-door-right {
   position: absolute; inset: 0;
-  background: url(moette/v3-door.png) center / 100% 100%;
+  background: url(moette/v3-door.png?v=20261214) center / 100% 100%;
 }
 .fallback-door-left {
   clip-path: polygon(0 8.3%,22.4% 17.5%,22.4% 85.7%,0 95.5%);
@@ -216,7 +216,7 @@ body[data-view=intro] .masthead { visibility: hidden; }
 #welcome {
   display: grid; place-items: center; overflow: hidden;
   grid-template: 100% / 100%; /* fixed track so the wider-than-screen wardrobe centres on phones */
-  background: #faedf4 url(moette/v3-wall.jpg) center bottom / cover;
+  background: #faedf4 url(moette/v3-wall.jpg?v=20261214) center bottom / cover;
 }
 #enter {
   position: relative; isolation: isolate; padding: 0; border: 0; background: none;
@@ -243,17 +243,17 @@ body[data-view=intro] .masthead { visibility: hidden; }
 }
 .intro-leaf-left {
   left: 0; transform-origin: left center;
-  background-image: url(moette/midjourney-door-left.png);
+  background-image: url(moette/midjourney-door-left.png?v=20261214);
   transform: rotateY(var(--intro-angle,0deg));
 }
 .intro-leaf-right {
   right: 0; transform-origin: right center;
-  background-image: url(moette/midjourney-door-right.png);
+  background-image: url(moette/midjourney-door-right.png?v=20261214);
   transform: rotateY(calc(-1 * var(--intro-angle,0deg)));
 }
 .intro-trim {
   position: absolute; inset: 0; pointer-events: none; z-index: -1;
-  background: url(moette/midjourney-wardrobe.png) center / 100% 100%;
+  background: url(moette/midjourney-wardrobe.png?v=20261214) center / 100% 100%;
 }
 .spot.letter-object { border-radius: 5px; }
 .spot.letter-object:hover, .spot.letter-object:focus-visible {
@@ -619,7 +619,7 @@ h3 { letter-spacing: -.07em; }
 @media (max-width: 700px) { :root { --lace: 30px; } }
 .panel {
   border: var(--lace) solid transparent;
-  border-image: url(moette/lace-frame-blush.png) 106 / var(--lace) round;
+  border-image: url(moette/lace-frame-blush.png?v=20261214) 106 / var(--lace) round;
   border-radius: 0; background: transparent; background-clip: padding-box;
   overflow: visible; max-height: var(--panel-max);
   /* was filter: drop-shadow(...) — filter on an ancestor of a position:sticky element
@@ -632,7 +632,7 @@ h3 { letter-spacing: -.07em; }
   left: 50%; translate: -50% 0;
   top: calc(var(--lace) * -2.415);
   width: calc(var(--lace) * 4.33); height: calc(var(--lace) * 1.887);
-  background: url(moette/lace-clip.png) center / 100% 100% no-repeat;
+  background: url(moette/lace-clip.png?v=20261214) center / 100% 100% no-repeat;
 }
 .panel .paper, .panel.diary .paper {
   background: var(--sheet); border-radius: 0;
@@ -683,7 +683,7 @@ h3 { letter-spacing: -.07em; }
   position: relative; flex: none; width: var(--w); margin: auto;
   max-height: none; overflow: visible;
   border: calc(var(--s) * 106px) solid transparent;
-  border-image: url(moette/lace-edge.png) 106 / calc(var(--s) * 106px) round;
+  border-image: url(moette/lace-edge.png?v=20261214) 106 / calc(var(--s) * 106px) round;
   background: var(--sheet); background-clip: padding-box; border-radius: 0;
   padding-top: calc(clamp(20px,4.5vw,53px) + var(--s) * 78px);
   padding-bottom: calc(clamp(20px,4.5vw,53px) + var(--s) * 74px);
@@ -698,11 +698,11 @@ h3 { letter-spacing: -.07em; }
 }
 #detail > .paper::before, #directory > .paper::before, #photo-diary > .paper::before {
   top: calc(var(--s) * -272px); height: calc(var(--s) * 350px);
-  background-image: url(moette/lace-crest-top.png);
+  background-image: url(moette/lace-crest-top.png?v=20261214);
 }
 #detail > .paper::after, #directory > .paper::after, #photo-diary > .paper::after {
   bottom: calc(var(--s) * -138px); height: calc(var(--s) * 212px);
-  background-image: url(moette/lace-crest-bottom.png);
+  background-image: url(moette/lace-crest-bottom.png?v=20261214);
 }
 
 /* ===== v12 · heart pointer ===== */
@@ -764,11 +764,11 @@ dialog :is(button, a, summary, [role=button], .album-card, .puri-print), html :i
 }
 #detail > .paper > .lace-band-top, #directory > .paper > .lace-band-top, #photo-diary > .paper > .lace-band-top {
   top: calc(var(--s) * -72px); height: calc(var(--s) * 150px);
-  background-image: url(moette/lace-band-top.png);
+  background-image: url(moette/lace-band-top.png?v=20261214);
 }
 #detail > .paper > .lace-band-bottom, #directory > .paper > .lace-band-bottom, #photo-diary > .paper > .lace-band-bottom {
   bottom: calc(var(--s) * -86px); height: calc(var(--s) * 160px);
-  background-image: url(moette/lace-band-bottom.png); background-position: center bottom;
+  background-image: url(moette/lace-band-bottom.png?v=20261214); background-position: center bottom;
 }
 #detail > .paper::before, #directory > .paper::before, #photo-diary > .paper::before,
 #detail > .paper::after, #directory > .paper::after, #photo-diary > .paper::after { z-index: 1; }
@@ -788,7 +788,7 @@ dialog :is(button, a, summary, [role=button], .album-card, .puri-print), html :i
 }
 #detail > .paper > .close, #directory > .paper > .close, #photo-diary > .paper > .close { top: calc(var(--k) * 150px - var(--s) * 60px + 12px); }
 
-/* ===== v16 · selected door stands out (DOM fallback; the WebGL hall does the same in stage.js) ===== */
+/* ===== v16 · selected door stands out (DOM fallback; the WebGL hall does the same in stage.js?v=20261214) ===== */
 .fallback-portal { filter: brightness(.8) saturate(.85); transition: filter .8s var(--silk); }
 .fallback-portal.is-active { filter: none; }
 
@@ -805,14 +805,14 @@ dialog :is(button, a, summary, [role=button], .album-card, .puri-print), html :i
 }
 .zero-card b { display: block; font: 600 .92rem var(--serif); color: var(--deep); margin-bottom: 2px; }
 .zero-card span { font-size: .82rem; line-height: 1.4; color: var(--muted); }
-.zero-card:nth-child(1) { border-image-source: url(moette/zero-card-sugar-c.webp); }
-.zero-card:nth-child(2) { border-image-source: url(moette/zero-card-calorie-c.webp); }
-.zero-card:nth-child(3) { border-image-source: url(moette/zero-card-together-c.webp); }
+.zero-card:nth-child(1) { border-image-source: url(moette/zero-card-sugar-c.webp?v=20261214); }
+.zero-card:nth-child(2) { border-image-source: url(moette/zero-card-calorie-c.webp?v=20261214); }
+.zero-card:nth-child(3) { border-image-source: url(moette/zero-card-together-c.webp?v=20261214); }
 
 .zero-tag {
   position: relative; width: 240px; min-height: 270px; margin: 0 auto; padding: 74px 26px 20px;
   display: grid; gap: 4px; align-content: start; justify-items: center; text-align: center;
-  background: url(moette/zero-tag.webp) no-repeat center / 100% 100%;
+  background: url(moette/zero-tag.webp?v=20261214) no-repeat center / 100% 100%;
   color: var(--ink);
 }
 .zero-tag .en { font-size: .72rem; letter-spacing: .12em; color: var(--muted); margin: 0; }
@@ -825,7 +825,7 @@ dialog :is(button, a, summary, [role=button], .album-card, .puri-print), html :i
 .zero-cta {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 178px; min-height: 64px; padding: 0 28px;
-  background: url(moette/zero-cta.webp) no-repeat center / 100% 100%;
+  background: url(moette/zero-cta.webp?v=20261214) no-repeat center / 100% 100%;
   border: none; color: var(--deep); font: 600 .9rem var(--serif); letter-spacing: -.07em; cursor: pointer;
 }
 .zero-cta:hover { filter: brightness(1.04); }
@@ -1008,8 +1008,8 @@ html body #door-enter { padding: 9px 28px; font-size: .95rem; }
     radial-gradient(45% 35% at 85% 95%, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 70%);
   -webkit-mask: var(--art) center / 100% 100% no-repeat; mask: var(--art) center / 100% 100% no-repeat;
 }
-.zero-tag { --art: url(moette/zero-tag.webp); }
-.zero-cta { --art: url(moette/zero-cta.webp); transition: transform .45s var(--silk), filter .45s var(--silk); }
+.zero-tag { --art: url(moette/zero-tag.webp?v=20261214); }
+.zero-cta { --art: url(moette/zero-cta.webp?v=20261214); transition: transform .45s var(--silk), filter .45s var(--silk); }
 .zero-cta:hover { transform: translateY(-2px); filter: brightness(1.03) drop-shadow(0 12px 22px rgba(176,87,127,.16)) drop-shadow(0 2px 4px rgba(92,62,82,.08)); }
 
 /* ===== v23 · the 3rd zero card ran warmer（노란래지는은색듯록은색젝은 톤톤한 색조영동동한색도해도되도록) than the other two: pull its hue back toward the same cool pink */
@@ -1070,14 +1070,14 @@ html body .space-list .space-no { font-family: var(--script); font-style: normal
 #detail .fashion-fig img {
   --lw: 14px;
   box-sizing: border-box; border: var(--lw) solid transparent; border-radius: 0;
-  border-image: url(moette/lace-edge.png) 106 / var(--lw) round;
+  border-image: url(moette/lace-edge.png?v=20261214) 106 / var(--lw) round;
   background: none;
   filter: drop-shadow(0 3px 6px rgba(176,87,127,.16));
 }
 #detail .play-steps li {
   --lw: 22px;
   border: var(--lw) solid transparent; border-radius: 0;
-  border-image: url(moette/lace-edge.png) 106 / var(--lw) round;
+  border-image: url(moette/lace-edge.png?v=20261214) 106 / var(--lw) round;
   background-clip: padding-box; box-shadow: none; rotate: 0deg; padding: 6px 4px 8px;
   -webkit-backdrop-filter: none; backdrop-filter: none;
   filter: drop-shadow(0 6px 12px rgba(176,87,127,.14));
@@ -1092,7 +1092,7 @@ html body .space-list .space-no { font-family: var(--script); font-style: normal
 #detail :is(.play-steps li, .zero-card) {
   --lw: 22px;
   border: var(--lw) solid transparent; border-radius: 0;
-  border-image: url(moette/lace-edge.png) 106 / var(--lw) round;
+  border-image: url(moette/lace-edge.png?v=20261214) 106 / var(--lw) round;
   background: #fdf1f6; background-clip: padding-box;
   -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; rotate: 0deg; transform: none;
   filter: drop-shadow(0 0 .6px rgba(176,87,127,.6)) drop-shadow(0 8px 14px rgba(176,87,127,.15));
@@ -1467,7 +1467,7 @@ html body #detail .zero-card:nth-child(n) { min-height: 92px !important; padding
    nine-slice: rounded ends + ornament stay as drawn, the lace edge repeats along the length, the pink inside stretches. */
 html body #detail .zero-cards { gap: 20px; padding-top: 6px; }
 html body #detail .zero-card:nth-child(n) {
-  --bar: url(moette/room-card-bow.png);
+  --bar: url(moette/room-card-bow.png?v=20261214);
   background: none !important; box-shadow: none !important;
   border: 12px solid transparent !important;
   border-image-source: var(--bar);
@@ -1477,8 +1477,8 @@ html body #detail .zero-card:nth-child(n) {
   min-height: 96px !important; padding: 16px 24px 10px 46px !important;
   filter: drop-shadow(0 6px 10px rgba(176,87,127,.20)) drop-shadow(0 1px 2px rgba(92,62,82,.14));
 }
-html body #detail .zero-card:nth-child(2) { --bar: url(moette/room-card-heart.png); }
-html body #detail .zero-card:nth-child(3) { --bar: url(moette/room-card-hearts.png); }
+html body #detail .zero-card:nth-child(2) { --bar: url(moette/room-card-heart.png?v=20261214); }
+html body #detail .zero-card:nth-child(3) { --bar: url(moette/room-card-hearts.png?v=20261214); }
 html body #detail .zero-card:nth-child(n)::before { display: none !important; }
 @media (max-width: 760px) {
   html body #detail .zero-card:nth-child(n) { border-width: 10px !important; border-image-width: 36px 46px 36px 88px; padding: 14px 20px 8px 40px !important; }
@@ -1545,7 +1545,7 @@ html body .room-title { --w: min(580px, 68vw); position: relative; }
 html body .room-title > * { position: relative; z-index: 1; }
 html body .room-title::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: url(moette/room-envelope-front.png) center / 100% 100% no-repeat;
+  background: url(moette/room-envelope-front.png?v=20261214) center / 100% 100% no-repeat;
 }
 html body .room-title > p:first-child { font-size: .84rem !important; margin: 0 0 6px; line-height: 1.3; }
 html body .room-title h2 { font-size: clamp(2.15rem, 4vw, 4rem) !important; line-height: 1.12; }
@@ -1557,9 +1557,9 @@ html body .room-title > p:last-child { margin: 8px 0 0 !important; font-size: .9
 }
 
 /* ===== v70 · 03 zero cards: the regenerated pink lace bars (bow on the corner); the little icon left of the words is gone ===== */
-html body #detail .zero-card:nth-child(1) { --bar: url(moette/zero-bar-a.png); }
-html body #detail .zero-card:nth-child(2) { --bar: url(moette/zero-bar-b.png); }
-html body #detail .zero-card:nth-child(3) { --bar: url(moette/zero-bar-c.png); }
+html body #detail .zero-card:nth-child(1) { --bar: url(moette/zero-bar-a.png?v=20261214); }
+html body #detail .zero-card:nth-child(2) { --bar: url(moette/zero-bar-b.png?v=20261214); }
+html body #detail .zero-card:nth-child(3) { --bar: url(moette/zero-bar-c.png?v=20261214); }
 html body #detail .zero-card:nth-child(n) {
   border-image-source: var(--bar) !important;
   border-image-slice: 130 120 100 240 fill !important;
@@ -1588,31 +1588,31 @@ html body .room-title::after { opacity: .5 !important; }
 /* ===== v74 · room card: starts as a CLOSED envelope, opens when you step into the room, and closes/opens again when you tap it. whiter paper (not pure white) ===== */
 html body .room-footer .room-title {
   background-repeat: no-repeat; background-position: center bottom;
-  background-image: url(moette/room-envelope-closed.png); background-size: 100% 66.8%;
+  background-image: url(moette/room-envelope-closed.png?v=20261214); background-size: 100% 66.8%;
   cursor: pointer; -webkit-tap-highlight-color: transparent; transform-origin: 50% 100%;
 }
 html body .room-footer .room-title[data-open=true] {
-  background-image: url(moette/room-envelope-w.png); background-size: 100% 100%;
+  background-image: url(moette/room-envelope-w.png?v=20261214); background-size: 100% 100%;
   animation: env-open .62s cubic-bezier(.3,.7,.2,1) both;
 }
 html body .room-footer .room-title[data-open=false] { animation: env-close .5s ease both; }
 html body .room-footer .room-title:focus-visible { outline: 2px solid #e6a9c2 !important; outline-offset: 5px; }
 @keyframes env-open {
-  0% { background-image: url(moette/room-envelope-closed.png); background-size: 100% 66.8%; transform: none; }
-  38% { background-image: url(moette/room-envelope-closed.png); background-size: 100% 70%; transform: translateY(2px) scale(1.01,.985); }
-  39% { background-image: url(moette/room-envelope-w.png); background-size: 100% 88%; transform: translateY(-3px); }
-  100% { background-image: url(moette/room-envelope-w.png); background-size: 100% 100%; transform: none; }
+  0% { background-image: url(moette/room-envelope-closed.png?v=20261214); background-size: 100% 66.8%; transform: none; }
+  38% { background-image: url(moette/room-envelope-closed.png?v=20261214); background-size: 100% 70%; transform: translateY(2px) scale(1.01,.985); }
+  39% { background-image: url(moette/room-envelope-w.png?v=20261214); background-size: 100% 88%; transform: translateY(-3px); }
+  100% { background-image: url(moette/room-envelope-w.png?v=20261214); background-size: 100% 100%; transform: none; }
 }
 @keyframes env-close {
-  0% { background-image: url(moette/room-envelope-w.png); background-size: 100% 100%; transform: none; }
-  55% { background-image: url(moette/room-envelope-w.png); background-size: 100% 88%; transform: translateY(-2px); }
-  56% { background-image: url(moette/room-envelope-closed.png); background-size: 100% 70%; transform: translateY(1px); }
-  100% { background-image: url(moette/room-envelope-closed.png); background-size: 100% 66.8%; transform: none; }
+  0% { background-image: url(moette/room-envelope-w.png?v=20261214); background-size: 100% 100%; transform: none; }
+  55% { background-image: url(moette/room-envelope-w.png?v=20261214); background-size: 100% 88%; transform: translateY(-2px); }
+  56% { background-image: url(moette/room-envelope-closed.png?v=20261214); background-size: 100% 70%; transform: translateY(1px); }
+  100% { background-image: url(moette/room-envelope-closed.png?v=20261214); background-size: 100% 66.8%; transform: none; }
 }
 /* the words and the translucent front only show while the envelope is open */
 html body .room-footer .room-title > * { transition: opacity .4s ease .32s; }
 html body .room-footer .room-title:not([data-open=true]) > * { opacity: 0; pointer-events: none; transition-duration: .15s; transition-delay: 0s; }
-html body .room-footer .room-title::after { background-image: url(moette/room-envelope-front-w.png); transition: opacity .4s ease .32s; }
+html body .room-footer .room-title::after { background-image: url(moette/room-envelope-front-w.png?v=20261214); transition: opacity .4s ease .32s; }
 html body .room-footer .room-title:not([data-open=true])::after { opacity: 0 !important; transition-duration: .15s; transition-delay: 0s; }
 /* in the letter close-up the description card steps aside */
 html body #room .room-footer .room-title { transition: opacity .45s ease; }
@@ -1630,8 +1630,8 @@ html body .room-footer .room-title > .env {
   pointer-events: none; background-repeat: no-repeat; background-position: center bottom; background-size: 100% 100%;
   transform-origin: 50% 100%; transition: opacity .55s ease, transform .7s cubic-bezier(.3,.7,.2,1) !important; transition-delay: 0s;
 }
-html body .room-footer .room-title > .env-open { top: 0; background-image: url(moette/room-envelope-w.png); }
-html body .room-footer .room-title > .env-closed { height: 66.8%; background-image: url(moette/room-envelope-closed.png); }
+html body .room-footer .room-title > .env-open { top: 0; background-image: url(moette/room-envelope-w.png?v=20261214); }
+html body .room-footer .room-title > .env-closed { height: 66.8%; background-image: url(moette/room-envelope-closed.png?v=20261214); }
 html body .room-footer .room-title:not([data-open=true]) > .env-closed { opacity: 1 !important; transform: none; }
 html body .room-footer .room-title:not([data-open=true]) > .env-open { opacity: 0 !important; transform: scaleY(.668); }
 html body .room-footer .room-title[data-open=true] > .env-closed { opacity: 0 !important; transform: scaleY(1.4); }
@@ -1646,20 +1646,20 @@ html body #room .room-footer .room-title > .rc {
   transition: none !important; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%;
 }
 html body #room .room-footer .room-title > .rc-cbody {
-  bottom: 0; height: 66.83%; background-image: url(moette/rc-closed-body.png);
+  bottom: 0; height: 66.83%; background-image: url(moette/rc-closed-body.png?v=20261214);
   transform-origin: 50% 100%; transform: scaleY(var(--s, 1)); opacity: calc(1 - var(--bw, 0)) !important;
 }
 html body #room .room-footer .room-title .rc-cflap {
   position: absolute; left: 0; top: 0; width: 100%; height: 66.15%; display: block;
-  background: url(moette/rc-closed-flap.png) 0 0 / 100% 100% no-repeat;
+  background: url(moette/rc-closed-flap.png?v=20261214) 0 0 / 100% 100% no-repeat;
   transform-origin: 50% 0; transform: scaleY(var(--ff, 1));
   filter: drop-shadow(0 3px 3px rgba(120,88,112,.2));
 }
 html body #room .room-footer .room-title > .rc-pocket {
-  bottom: 0; height: 52.64%; background-image: url(moette/rc-open-pocket.png); opacity: var(--bw, 0) !important;
+  bottom: 0; height: 52.64%; background-image: url(moette/rc-open-pocket.png?v=20261214); opacity: var(--bw, 0) !important;
 }
 html body #room .room-footer .room-title > .rc-top {
-  top: 0; height: 47.36%; background-image: url(moette/rc-open-top.png);
+  top: 0; height: 47.36%; background-image: url(moette/rc-open-top.png?v=20261214);
   background-position: 0 var(--dy, 0px); opacity: var(--to, 0) !important;
 }
 html body #room .room-footer .room-title > :not(.rc):not(.ev) {
@@ -1670,9 +1670,9 @@ html body #room .room-footer .room-title > :not(.rc):not(.ev) {
 html body #room .room-footer .room-title::after { opacity: var(--fo, 0) !important; transition: none !important; }
 
 /* ===== v77 · 03 zero cards: the new pink lace bars (cooler tone). The bow / hearts sit in the left cap, the words start to their right ===== */
-html body #detail .zero-card:nth-child(1) { --bar: url(moette/zero-bar2-a.png); }
-html body #detail .zero-card:nth-child(2) { --bar: url(moette/zero-bar2-b.png); }
-html body #detail .zero-card:nth-child(3) { --bar: url(moette/zero-bar2-c.png); }
+html body #detail .zero-card:nth-child(1) { --bar: url(moette/zero-bar2-a.png?v=20261214); }
+html body #detail .zero-card:nth-child(2) { --bar: url(moette/zero-bar2-b.png?v=20261214); }
+html body #detail .zero-card:nth-child(3) { --bar: url(moette/zero-bar2-c.png?v=20261214); }
 html body #detail .zero-card:nth-child(1) {
   border-image-slice: 200 100 60 250 fill !important; border-image-width: 77px 38px 23px 96px !important;
   padding: 32px 28px 18px 86px !important; min-height: 112px !important;
@@ -1730,21 +1730,21 @@ html body #room .room-footer .room-title > .ev {
   position: absolute !important; left: 0; width: 100%; translate: none !important; transition: none !important;
   pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; transform: none; opacity: 1 !important;
 }
-html body #room .room-footer .room-title > .ev-back { bottom: 0; height: 60.8%; background-image: url(moette/ev-back.png); z-index: 0 !important; }
+html body #room .room-footer .room-title > .ev-back { bottom: 0; height: 60.8%; background-image: url(moette/ev-back.png?v=20261214); z-index: 0 !important; }
 html body #room .room-footer .room-title > .ev-flap {
-  top: 1.8%; height: 37.4%; background-image: url(moette/ev-flap.png); z-index: 0 !important;
+  top: 1.8%; height: 37.4%; background-image: url(moette/ev-flap.png?v=20261214); z-index: 0 !important;
   transform-origin: 50% 100%; transform: rotateX(var(--ang, -180deg));
 }
 html body #room .room-footer .room-title[data-fz=front] > .ev-flap { z-index: 3 !important; }
 html body #room .room-footer .room-title > .ev-paper {
-  left: 4%; width: 92%; top: 12.5%; height: 87.4%; background-image: url(moette/ev-paper.png);
+  left: 4%; width: 92%; top: 12.5%; height: 87.4%; background-image: url(moette/ev-paper.png?v=20261214);
   background-size: 100% 100%; background-position: 0 var(--py, 0px); z-index: 0 !important;
 }
 html body #room .room-footer .room-title > .ev-front {
-  bottom: 0; height: 51.2%; background-image: url(moette/ev-front.png); z-index: 2 !important; opacity: var(--fo2, .95) !important;
+  bottom: 0; height: 51.2%; background-image: url(moette/ev-front.png?v=20261214); z-index: 2 !important; opacity: var(--fo2, .95) !important;
 }
 html body #room .room-footer .room-title > .ev-bow {
-  left: auto; right: 3%; bottom: 6%; width: 9.5%; height: auto; aspect-ratio: 1.5; background-image: url(moette/ev-bow.png); z-index: 4 !important;
+  left: auto; right: 3%; bottom: 6%; width: 9.5%; height: auto; aspect-ratio: 1.5; background-image: url(moette/ev-bow.png?v=20261214); z-index: 4 !important;
 }
 
 /* ===== v81 · gem sparkles are crisp four-point stars (no blurry pink blobs); the bow keeps a soft shadow; 03 cards are shorter and a softer, dustier pink ===== */
@@ -1757,9 +1757,9 @@ html body #room .room-footer .room-title > .ev-bow {
 .gem-fx i::after { display: none !important; }
 html body #room .room-footer .room-title > .ev-bow { filter: drop-shadow(0 2px 2px rgba(120,80,104,.38)) drop-shadow(0 1px 1px rgba(120,80,104,.30)); }
 
-html body #detail .zero-card:nth-child(1) { --bar: url(moette/zero-bar3-a.png); }
-html body #detail .zero-card:nth-child(2) { --bar: url(moette/zero-bar3-b.png); }
-html body #detail .zero-card:nth-child(3) { --bar: url(moette/zero-bar3-c.png); }
+html body #detail .zero-card:nth-child(1) { --bar: url(moette/zero-bar3-a.png?v=20261214); }
+html body #detail .zero-card:nth-child(2) { --bar: url(moette/zero-bar3-b.png?v=20261214); }
+html body #detail .zero-card:nth-child(3) { --bar: url(moette/zero-bar3-c.png?v=20261214); }
 html body #detail .zero-card:nth-child(1) {
   border-image-slice: 200 100 60 250 fill !important; border-image-width: 60px 30px 18px 75px !important;
   padding: 24px 22px 12px 70px !important; min-height: 84px !important;
@@ -1800,9 +1800,9 @@ html body #room .room-footer .room-title > .ev-flap { backface-visibility: visib
 
 /* ===== v86 · room card: fully closed / fully open show the finished envelope pictures; the separate pieces only appear while it moves ===== */
 html body #room .room-footer .room-title > .ev.still { opacity: 0 !important; transition: opacity .16s ease !important; background-size: 100% 100%; }
-html body #room .room-footer .room-title > .ev.ev-sc { bottom: 0; height: 66.8%; background-image: url(moette/room-envelope-closed.png); z-index: 1 !important; }
-html body #room .room-footer .room-title > .ev.ev-so { top: 0; height: 100%; background-image: url(moette/room-envelope-w.png); z-index: 0 !important; }
-html body #room .room-footer .room-title > .ev.ev-sf { top: 0; height: 100%; background-image: url(moette/room-envelope-front-w.png); z-index: 2 !important; }
+html body #room .room-footer .room-title > .ev.ev-sc { bottom: 0; height: 66.8%; background-image: url(moette/room-envelope-closed.png?v=20261214); z-index: 1 !important; }
+html body #room .room-footer .room-title > .ev.ev-so { top: 0; height: 100%; background-image: url(moette/room-envelope-w.png?v=20261214); z-index: 0 !important; }
+html body #room .room-footer .room-title > .ev.ev-sf { top: 0; height: 100%; background-image: url(moette/room-envelope-front-w.png?v=20261214); z-index: 2 !important; }
 html body #room .room-footer .room-title[data-st=closed] > .ev.ev-sc { opacity: 1 !important; }
 html body #room .room-footer .room-title[data-st=open] > .ev.ev-so { opacity: 1 !important; }
 html body #room .room-footer .room-title[data-st=open] > .ev.ev-sf { opacity: .5 !important; }
@@ -1846,7 +1846,7 @@ html body #room .room-footer .room-title[data-st] > .ev.ev-sf { opacity: calc(va
 html body #detail .menu-card {
   --lw: 16px; position: relative; overflow: visible !important;
   border: var(--lw) solid transparent !important; border-radius: 0 !important;
-  border-image: url(moette/lace-edge.png) 106 / var(--lw) round !important;
+  border-image: url(moette/lace-edge.png?v=20261214) 106 / var(--lw) round !important;
   background: #fffafc !important; background-clip: padding-box !important;
   box-shadow: none !important; transform: none;
   filter: drop-shadow(0 0 .5px rgba(110,85,105,.5)) drop-shadow(0 3px 4px rgba(70,52,66,.20));
@@ -1865,7 +1865,7 @@ html body #detail .menu-card .menu-ph { background: #fffafc; }
 
 /* ===== v92 · menu look cards: pinker lace (the blush lace sheet), a pale pink inside, and a soft pink edge line ===== */
 html body #detail .menu-card {
-  border-image: url(moette/lace-frame-blush.png) 106 / var(--lw) round !important;
+  border-image: url(moette/lace-frame-blush.png?v=20261214) 106 / var(--lw) round !important;
   background: #fdeff5 !important; background-clip: padding-box !important;
   filter: drop-shadow(0 0 .6px rgba(206,112,152,.65)) drop-shadow(0 3px 4px rgba(176,87,127,.22));
 }

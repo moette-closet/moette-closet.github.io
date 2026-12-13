@@ -1,7 +1,7 @@
-<!doctype html><html lang="ko"><head><link rel="icon" href="moette/moette.svg"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+<!doctype html><html lang="ko"><head><link rel="icon" href="moette/moette.svg?v=20261214"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 @font-face {
   font-family: "MOETTE Pretendard";
-  src: local("Pretendard Regular"), url(moette/Pretendard-Regular.otf) format("opentype");
+  src: local("Pretendard Regular"), url(moette/Pretendard-Regular.otf?v=20261214) format("opentype");
   font-weight: 400;
   font-display: swap;
   unicode-range: U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF;
@@ -766,7 +766,7 @@ button{color:#A15677}
 /* the atelier's MOETTE logos use the same soft-pink logo as the rest of the site (moette/moette.svg, #F5AAC8) */
 (function(){
   var sel=".boot img,.rm-center img,.topline img,.mcard .logo-s,img.logo-s";
-  function swap(){ document.querySelectorAll(sel).forEach(function(img){ if(img.getAttribute("src")!=="moette/moette.svg") img.setAttribute("src","moette/moette.svg"); }); }
+  function swap(){ document.querySelectorAll(sel).forEach(function(img){ if(img.getAttribute("src")!=="moette/moette.svg?v=20261214") img.setAttribute("src","moette/moette.svg?v=20261214"); }); }
   swap();
   document.addEventListener("DOMContentLoaded",swap);
   window.addEventListener("load",swap);

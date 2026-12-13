@@ -1,4 +1,4 @@
-import * as THREE from "./moette/three.module.min.js";
+import * as THREE from "./moette/three.module.min.js?v=20261214";
 
 const frame = {
   width: 3.73, height: 4.65, bottom: -.29,
@@ -144,7 +144,7 @@ export function createStage(surface,rooms,{space,ajar,threshold}) {
     repaint();
   }
 
-  loader.load("moette/v3-wall.jpg",(loaded)=>{
+  loader.load("moette/v3-wall.jpg?v=20261214",(loaded)=>{
     const texture=fitTexture(loaded,2560);
     texture.colorSpace=THREE.SRGBColorSpace;
     texture.wrapS=THREE.MirroredRepeatWrapping;
@@ -159,7 +159,7 @@ export function createStage(surface,rooms,{space,ajar,threshold}) {
     primaryReady();
   });
   const door=photoMaterial({transparent:true,alphaTest:.035,side:THREE.DoubleSide});
-  applyPhoto(loader,"moette/v3-door.png",door,null,.5,primaryReady);
+  applyPhoto(loader,"moette/v3-door.png?v=20261214",door,null,.5,primaryReady);
   const apertureShade=photoMaterial({map:shadowMap("jamb"),transparent:true,depthWrite:false});
   const footShade=photoMaterial({map:shadowMap("floor"),transparent:true,depthWrite:false});
 

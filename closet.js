@@ -20,19 +20,19 @@ const image = (file, alt = "", className) => {
 };
 
 const rooms = [
-  { name:"The Letter", ko:"편지", photo:"moette/angelcore-letter.jpg", crop:.50,
+  { name:"The Letter", ko:"편지", photo:"moette/angelcore-letter.jpg?v=20261214", crop:.50,
     hint:"안녕하세요 공주님!\n모에트에서 편지가 도착했어요! 한번 열어 볼까요?",
     spots:[[.50,.555,"+","편지 확인","letter"],[.90,.68,"+","내부 둘러보기","hall"]] },
-  { name:"The Collection", ko:"콜렉션", photo:"moette/collection-room6.jpg", crop:.50,
+  { name:"The Collection", ko:"콜렉션", photo:"moette/collection-room6.jpg?v=20261214", crop:.50,
     hint:"아카이브 양쪽에 시그니처 룩과 시즌 룩이 걸려 있어요. 마음에 드는 룩을 골라 보세요.",
     spots:[[.205,.44,"+","시그니처 룩","signature"],[.795,.44,"+","시즌 룩","season"]] },
-  { name:"The Atelier", ko:"아틀리에", photo:"moette/atelier-room-2.jpg", crop:.50,
+  { name:"The Atelier", ko:"아틀리에", photo:"moette/atelier-room-2.jpg?v=20261214", crop:.50,
     hint:"아틀리에 카운터에서 나만의 컵케이크에 룩을 입혀 보세요.",
     spots:[[.46,.6,"+","컵케이크 꾸미기","atelier"]] },
-  { name:"Photo Diary", ko:"포토 다이어리", photo:"moette/v3-diary.jpg", crop:.56,
+  { name:"Photo Diary", ko:"포토 다이어리", photo:"moette/v3-diary.jpg?v=20261214", crop:.56,
     hint:"모에트의 모델 컷과 손님들이 남긴 사진을 펼쳐 보세요.",
     spots:[[.56,.43,"◎","사진첩 열기","gallery"]] },
-  { name:"The Invitation", ko:"초대장", photo:"moette/v3-invitation.jpg", crop:.50,
+  { name:"The Invitation", ko:"초대장", photo:"moette/v3-invitation.jpg?v=20261214", crop:.50,
     hint:"라운지에 놓인 모에트의 초대장을 열어 보세요.",
     spots:[[.50,.53,"✉","초대장 열기","invitation"]] },
 ];
@@ -156,7 +156,7 @@ if (roomCard) {
     if (event.key==="Enter" || event.key===" ") { event.preventDefault(); flip(); }
   });
 }
-const entrance = "moette/angelcore-letter.jpg";
+const entrance = "moette/angelcore-letter.jpg?v=20261214";
 const maxDoor = rooms.length - 1;
 const space = 5.34;
 const rest = 8.24;
@@ -298,7 +298,7 @@ function preload(url) {
 
 function loadStage() {
   if (!stageLoad) {
-    stageLoad = import("./stage.js").then(({createStage})=>{
+    stageLoad = import("./stage.js?v=20261214").then(({createStage})=>{
       stage = createStage($("stage"),rooms,{space,ajar,threshold});
       draw();
     }).catch(()=>{
@@ -928,14 +928,14 @@ for (const dialog of document.querySelectorAll("dialog")) dialog.addEventListene
   };
 }
 
-// Titles with their own lettering artwork (PNG in moette/). Add more as "Title": "file.png".
+// Titles with their own lettering artwork (PNG in moette/). Add more as "Title": "file.png?v=20261214".
 const TITLE_ART = {
-  "Dear you,": "title-dear-you.png",
-  "The menu.": "title-the-menu.png",
-  "See you at Moette.": "title-see-you.png",
-  "Photo diary.": "title-photo-diary.png",
-  "The closet.": "title-the-closet.png",
-  "The Atelier": "title-the-atelier.png",
+  "Dear you,": "title-dear-you.png?v=20261214",
+  "The menu.": "title-the-menu.png?v=20261214",
+  "See you at Moette.": "title-see-you.png?v=20261214",
+  "Photo diary.": "title-photo-diary.png?v=20261214",
+  "The closet.": "title-the-closet.png?v=20261214",
+  "The Atelier": "title-the-atelier.png?v=20261214",
 };
 function setTitle(element,title) {
   const art=TITLE_ART[title];
@@ -1011,9 +1011,9 @@ function linkToDrawer(next) {
 const html = (tag,className,markup) => { const el=make(tag,"",className); el.innerHTML=markup; return el; };
 
 /* ---------- menu data ---------- */
-const SHEETS = { vanilla:["바닐라 코튼","부드럽고 담백한 기본 시트",150,.8,"sheet-vanilla.webp"], cocoa:["코코아 벨벳","진한 카카오, 촉촉한 식감",160,.6,"sheet-cocoa.webp"], almond:["아몬드 트위드","아몬드가루로 고소하게",175,.7,"sheet-almond.webp"] };
-const CREAMS = { vanilla:["바닐라 밀크","크림치즈 베이스",95,.9,"cream-vanilla.webp"], strawberry:["딸기 프릴","상큼한 베리, 시그니처",85,1.2,"cream-strawberry.webp"], matcha:["말차 실크","은은하게 쌉싸름",90,.5,"cream-matcha.webp"], choco:["초코 레이스","무가당 카카오 가나슈",110,.4,"cream-choco.webp"] };
-const DECOS = { cherry:["체리 젤리","모에트 시그니처 체리",10,.8,"d-cherry.webp"], crunch:["딸기 크런치","바삭한 비즈",8,.6,"deco-crunch.webp"], button:["초코 버튼","저당 초콜릿",25,.2,"d-button.webp"], pearl:["펄 스프링클","천연 색소로 만든 진주",12,.1,"deco-pearl.webp"], heart:["하트 헤어클립","하트 모양 화이트초코",30,.3,"d-heart.webp"], wing:["화이트 엔젤 윙","화이트초코 천사 날개",35,.3,"d-wing.webp"] };
+const SHEETS = { vanilla:["바닐라 코튼","부드럽고 담백한 기본 시트",150,.8,"sheet-vanilla.webp?v=20261214"], cocoa:["코코아 벨벳","진한 카카오, 촉촉한 식감",160,.6,"sheet-cocoa.webp?v=20261214"], almond:["아몬드 트위드","아몬드가루로 고소하게",175,.7,"sheet-almond.webp?v=20261214"] };
+const CREAMS = { vanilla:["바닐라 밀크","크림치즈 베이스",95,.9,"cream-vanilla.webp?v=20261214"], strawberry:["딸기 프릴","상큼한 베리, 시그니처",85,1.2,"cream-strawberry.webp?v=20261214"], matcha:["말차 실크","은은하게 쌉싸름",90,.5,"cream-matcha.webp?v=20261214"], choco:["초코 레이스","무가당 카카오 가나슈",110,.4,"cream-choco.webp?v=20261214"] };
+const DECOS = { cherry:["체리 젤리","모에트 시그니처 체리",10,.8,"d-cherry.webp?v=20261214"], crunch:["딸기 크런치","바삭한 비즈",8,.6,"deco-crunch.webp?v=20261214"], button:["초코 버튼","저당 초콜릿",25,.2,"d-button.webp?v=20261214"], pearl:["펄 스프링클","천연 색소로 만든 진주",12,.1,"deco-pearl.webp?v=20261214"], heart:["하트 헤어클립","하트 모양 화이트초코",30,.3,"d-heart.webp?v=20261214"], wing:["화이트 엔젤 윙","화이트초코 천사 날개",35,.3,"d-wing.webp?v=20261214"] };
 const RECIPES = [
   ["vanilla","strawberry",["cherry"],"딸기 프릴 드레스에 체리 하나를 살짝 얹었어요. 모에트를 가장 닮은 첫 룩이에요."],
   ["cocoa","vanilla",["button","button"],"포근한 코코아 니트에 초코 단추를 하나하나 채워 보았어요."],
@@ -1042,7 +1042,7 @@ function showLetter() {
   const fashion=make("section","","letter-sec");
   fashion.append(html("div","sec-head",`<span class="num">01</span><div><p class="eyebrow en">Fashion house</p><h3>모에트를 소개합니다</h3></div>`));
   const looksRow=make("div","","fashion-row");
-  [["fashion-look-1.webp","Look 01","Mint Candy Frill Dress"],["fashion-look-2.webp","Look 02","Flower Hoodie &amp; Candy Bag Set"],["fashion-look-3.webp","Look 03","Quilted Hood Zip-up &amp; Pleated Skirt"],["fashion-look-4.webp","Look 04","Fur Hood &amp; Ribbon Skirt"]].forEach(([file,no,cap])=>{
+  [["fashion-look-1.webp?v=20261214","Look 01","Mint Candy Frill Dress"],["fashion-look-2.webp?v=20261214","Look 02","Flower Hoodie &amp; Candy Bag Set"],["fashion-look-3.webp?v=20261214","Look 03","Quilted Hood Zip-up &amp; Pleated Skirt"],["fashion-look-4.webp?v=20261214","Look 04","Fur Hood &amp; Ribbon Skirt"]].forEach(([file,no,cap])=>{
     const fig=make("figure","","fashion-fig");
     fig.append(image(file,cap),html("figcaption","",`<span class="en">${no}</span>${cap}`));
     looksRow.append(fig);
@@ -1052,9 +1052,9 @@ function showLetter() {
   const visit=make("section","","letter-sec");
   visit.append(html("div","sec-head",`<span class="num">02</span><div><p class="eyebrow en">Look &amp; Taste</p><h3>이렇게 즐겨 보세요</h3></div>`));
   visit.append(html("ol","play-steps",
-    `<li><img src="moette/step-collection.webp" alt=""><b>콜렉션 둘러보기</b><span>옷장 속 모에트 콜렉션을 천천히 둘러보세요.</span></li>
-     <li><img src="moette/step-look.webp" alt=""><b>오늘의 룩 고르기</b><span>나만의 컵케이크를 만들어 보세요. 완성된 룩을 골라도, 직접 입혀 보아도 좋아요.</span></li>
-     <li><img src="moette/step-puri.webp" alt=""><b>사진으로 추억 남기기</b><span>컵케이크를 맛보고, 포토부스에서 프리쿠라도 남겨 보세요.</span></li>`));
+    `<li><img src="moette/step-collection.webp?v=20261214" alt=""><b>콜렉션 둘러보기</b><span>옷장 속 모에트 콜렉션을 천천히 둘러보세요.</span></li>
+     <li><img src="moette/step-look.webp?v=20261214" alt=""><b>오늘의 룩 고르기</b><span>나만의 컵케이크를 만들어 보세요. 완성된 룩을 골라도, 직접 입혀 보아도 좋아요.</span></li>
+     <li><img src="moette/step-puri.webp?v=20261214" alt=""><b>사진으로 추억 남기기</b><span>컵케이크를 맛보고, 포토부스에서 프리쿠라도 남겨 보세요.</span></li>`));
 
   const zero=make("section","","letter-sec zero");
   zero.append(html("div","sec-head",`<span class="num">03</span><div><p class="eyebrow en">Zero is a taste</p><h3>제로도 하나의 취향이에요</h3></div>`));
@@ -1180,20 +1180,20 @@ function openAtelier(look = null) {
 
 /* ---------- 04 · photo diary: purikura booth + auto-scrolling archive ---------- */
 const FRAMES = [
-  { key:"wing", name:"Angel Wing", ko:"엔젤 윙", shots:["diary-18.webp","diary-19.webp"] },
-  { key:"star", name:"Pearl Star", ko:"펄 스타", shots:["diary-20.webp","puri-star-2b.webp"] },
-  { key:"ribbon", name:"Ribbon Curtain", ko:"리본 커튼", shots:["puri-ribbon-1.webp","puri-ribbon-2.webp"] },
-  { key:"heart", name:"Lace Heart", ko:"레이스 하트", shots:["puri-heart-1.webp","puri-heart-2b.webp"] },
+  { key:"wing", name:"Angel Wing", ko:"엔젤 윙", shots:["diary-18.webp?v=20261214","diary-19.webp?v=20261214"] },
+  { key:"star", name:"Pearl Star", ko:"펄 스타", shots:["diary-20.webp?v=20261214","puri-star-2b.webp?v=20261214"] },
+  { key:"ribbon", name:"Ribbon Curtain", ko:"리본 커튼", shots:["puri-ribbon-1.webp?v=20261214","puri-ribbon-2.webp?v=20261214"] },
+  { key:"heart", name:"Lace Heart", ko:"레이스 하트", shots:["puri-heart-1.webp?v=20261214","puri-heart-2b.webp?v=20261214"] },
 ];
 const ALBUM = {
-  model: ["model-1.png","diary-15.webp","campaign-friends.webp","model-2.png","diary-01.webp","diary-17.webp","model-3.png","diary-06.webp","diary-16.webp","campaign-booth.webp","diary-13.webp","diary-12.webp"].map((file)=>({file})),
+  model: ["model-1.png?v=20261214","diary-15.webp?v=20261214","campaign-friends.webp?v=20261214","model-2.png?v=20261214","diary-01.webp?v=20261214","diary-17.webp?v=20261214","model-3.png?v=20261214","diary-06.webp?v=20261214","diary-16.webp?v=20261214","campaign-booth.webp?v=20261214","diary-13.webp?v=20261214","diary-12.webp?v=20261214"].map((file)=>({file})),
   guest: [
-    {file:"diary-18.webp",who:"@yu***",text:"진짜 옷장 속으로 들어가는 기분이었어요!!"},
-    {file:"diary-12.webp",who:"@so***",text:"저당인 것 보고 너무 맛있어서 하나 더 시켰어요. 죄책감 없이 먹을 수 있어서 좋았어요."},
-    {file:"diary-20.webp",who:"@ha***",text:"새로운 브랜드를 알게 돼서 좋아요."},
-    {file:"diary-19.webp",who:"@mi***",text:"구경 잘하고 갑니다!"},
-    {file:"diary-14.webp",who:"@je***",text:"귀여워요!!!"},
-    {file:"puri-heart-2.webp",who:"@da***",text:"친구랑 사진 찍고 재미있게 놀았어요 ㅎㅎ"},
+    {file:"diary-18.webp?v=20261214",who:"@yu***",text:"진짜 옷장 속으로 들어가는 기분이었어요!!"},
+    {file:"diary-12.webp?v=20261214",who:"@so***",text:"저당인 것 보고 너무 맛있어서 하나 더 시켰어요. 죄책감 없이 먹을 수 있어서 좋았어요."},
+    {file:"diary-20.webp?v=20261214",who:"@ha***",text:"새로운 브랜드를 알게 돼서 좋아요."},
+    {file:"diary-19.webp?v=20261214",who:"@mi***",text:"구경 잘하고 갑니다!"},
+    {file:"diary-14.webp?v=20261214",who:"@je***",text:"귀여워요!!!"},
+    {file:"puri-heart-2.webp?v=20261214",who:"@da***",text:"친구랑 사진 찍고 재미있게 놀았어요 ㅎㅎ"},
   ],
 };
 let photoList=[];
@@ -1282,12 +1282,12 @@ $("photo-next").onclick=()=>updatePhoto(activePhoto+1);
 
 /* ---------- space guide (guest view) ---------- */
 const SPACE = [
-  ["sp-01-entrance.webp","01","입구 · 옷장 문","커다란 옷장 문을 열고 들어오세요. 입구에서 주문용 태블릿을 드려요."],
-  ["sp-02-archive.webp","02","콜렉션 아카이브","양옆 진열장에 이번 시즌 콜렉션과 컵케이크 룩이 나란히 걸려 있어요."],
-  ["sp-03-satin.webp","03","새틴 컵케이크 포토존","공간 한가운데, 새틴으로 지은 커다란 컵케이크 앞에서 사진을 남겨 보세요."],
-  ["sp-04-counter.webp","04","아틀리에 카운터","시트와 크림, 장식을 골라 나만의 컵케이크에 룩을 입혀 보세요."],
-  ["v3-diary.jpg","05","포토부스","옷장 모양 부스에서 네 가지 프레임 중 하나를 골라 프리쿠라를 찍어 보세요."],
-  ["sp-05-lounge.webp","06","라운지 · 픽업","완성된 컵케이크는 라운지에서 맛보거나, 옷장 상자에 담아 가져가셔도 좋아요."],
+  ["sp-01-entrance.webp?v=20261214","01","입구 · 옷장 문","커다란 옷장 문을 열고 들어오세요. 입구에서 주문용 태블릿을 드려요."],
+  ["sp-02-archive.webp?v=20261214","02","콜렉션 아카이브","양옆 진열장에 이번 시즌 콜렉션과 컵케이크 룩이 나란히 걸려 있어요."],
+  ["sp-03-satin.webp?v=20261214","03","새틴 컵케이크 포토존","공간 한가운데, 새틴으로 지은 커다란 컵케이크 앞에서 사진을 남겨 보세요."],
+  ["sp-04-counter.webp?v=20261214","04","아틀리에 카운터","시트와 크림, 장식을 골라 나만의 컵케이크에 룩을 입혀 보세요."],
+  ["v3-diary.jpg?v=20261214","05","포토부스","옷장 모양 부스에서 네 가지 프레임 중 하나를 골라 프리쿠라를 찍어 보세요."],
+  ["sp-05-lounge.webp?v=20261214","06","라운지 · 픽업","완성된 컵케이크는 라운지에서 맛보거나, 옷장 상자에 담아 가져가셔도 좋아요."],
 ];
 function spaceGuide() {
   const wrap=make("section","","space-guide");
@@ -1337,7 +1337,7 @@ function showInvitation() {
       <dt>예약</dt><dd>${VISIT.booking}</dd>
     </dl>
     <figure class="mini-map" aria-label="약도">
-      <img src="moette/map-seongsu.svg" width="320" height="220" alt="성수역 4번 출구에서 연무장길 41 모에트까지 도보 약 7분 약도" style="display:block;width:100%;height:auto;border-radius:8px">
+      <img src="moette/map-seongsu.svg?v=20261214" width="320" height="220" alt="성수역 4번 출구에서 연무장길 41 모에트까지 도보 약 7분 약도" style="display:block;width:100%;height:auto;border-radius:8px">
       <svg hidden viewBox="0 0 320 220" aria-hidden="true">
         <rect width="320" height="220" fill="#f6eef2"/>
         <path d="M0 64H320" stroke="#e4d2dc" stroke-width="16"/><path d="M0 150H320" stroke="#efe2e8" stroke-width="10"/>
@@ -1357,7 +1357,7 @@ function showInvitation() {
 
 // The Letter room opens on the wide room. "편지 확인" pushes in on the envelope, dissolves to the
 // close-up photo, and then the letter itself opens. Closing the letter returns to the wide room.
-const LETTER_CLOSE="moette/letter-closeup.jpg";
+const LETTER_CLOSE="moette/letter-closeup.jpg?v=20261214";
 let letterZoomed=false;
 async function openLetterRoom(x,y) {
   setBusy(true);
@@ -1536,7 +1536,7 @@ else document.addEventListener("pointermove",function once(event){
   const veil = $("loader");
   const count = veil?.querySelector(".loader-count");
   if (veil) {
-    const files = ["moette/midjourney-wardrobe.png","moette/midjourney-door-left.png","moette/midjourney-door-right.png","moette/v3-wall.jpg",entrance];
+    const files = ["moette/midjourney-wardrobe.png?v=20261214","moette/midjourney-door-left.png?v=20261214","moette/midjourney-door-right.png?v=20261214","moette/v3-wall.jpg?v=20261214",entrance];
     let loaded = 0, shown = 0, done = false;
     const started = performance.now();
     files.forEach((file)=>preload(file).then(()=>{ loaded++; }));
