@@ -819,43 +819,48 @@ new ResizeObserver(()=>{
 $("enter").onclick=async ()=>{
   if (busy || view!=="intro") return;
   setBusy(true);
-  const door=$("enter");
-  const opening=door.querySelector(".intro-opening");
-  const {clientWidth,clientHeight}=experience;
-  const finish=Math.max(clientWidth/opening.offsetWidth,clientHeight/opening.offsetHeight)*1.24;
+  const scene=$("intro-scene");
+  const opening=scene.querySelector(".intro-opening");
+  const {clientWidth:w,clientHeight:h}=experience;
+  const sw=scene.offsetWidth,sh=scene.offsetHeight;
+  const ow=sw*312/1675,oh=sh*489/939;
+  const dx=sw*(.5-837/1675),dy=sh*(.5-371.5/939);
+  const close=Math.max(1.45,Math.min(2.35,h*.77/oh));
+  const finish=Math.max(w/ow,h/oh)*1.14;
+  const world=$("image-world");
   playSound("enter");
   ambient(sound);
-  prepareRoom(0);
-  await $("scene-photo").decode().catch(()=>{});
-  $("image-world").style.setProperty("--photo-scale","1.055");
-  experience.classList.add("intro-travel");
-  await tween(1750,(t)=>{
-    const swing=smooth(clamp((t-.22)/.60,0,1));
-    const approach=smooth(clamp(t/.94,0,1));
-    const scale=Math.pow(finish,approach);
-    const photoScale=mix(.64,1.055,approach)/scale;
-    door.style.setProperty("--intro-angle",mix(0,-105,swing)+"deg");
-    door.style.setProperty("--intro-scale",scale);
-    door.style.setProperty("--intro-floor-weight",1-approach);
-    // the wardrobe's opening is a hair off-centre, so its photo drifted off-centre and then snapped to the middle
-    // when the room took over: slide the photo to the true screen centre as we arrive, so the handover is seamless.
-    {
-      const o=opening.getBoundingClientRect(), e=experience.getBoundingClientRect();
-      const dx=(e.left+e.width/2)-(o.left+o.width/2), dy=(e.top+e.height/2)-(o.top+o.height/2);
-      door.style.setProperty("--intro-dx",(dx*approach/scale).toFixed(2)+"px");
-      door.style.setProperty("--intro-dy",(dy*approach/scale).toFixed(2)+"px");
-    }
-    door.style.setProperty("--intro-photo-width",clientWidth*photoScale+"px");
-    door.style.setProperty("--intro-photo-height",clientHeight*photoScale+"px");
-    experience.style.setProperty("--intro-reveal",smooth(clamp((t-.92)/.08,0,1)));
-  });
-  setView("room");
-  experience.classList.remove("intro-travel");
-  experience.style.removeProperty("--intro-reveal");
-  door.style.removeProperty("--intro-angle");
-  for (const key of ["--intro-scale","--intro-floor-weight","--intro-photo-width","--intro-photo-height","--intro-dx","--intro-dy"]) door.style.removeProperty(key);
-  setBusy(false);
-  $("room-title").focus({preventScroll:true});
+  try {
+    prepareRoom(0);
+    await $("scene-photo").decode().catch(()=>{});
+    world.style.setProperty("--photo-scale","1.055");
+    scene.style.setProperty("--intro-crop",rooms[0].crop*100+"%");
+    experience.classList.add("intro-travel");
+    await tween(2400,(t)=>{
+      // First approach the intact photograph; then swing both doors out; finally pass the threshold.
+      const approach=smooth(clamp(t/.37,0,1));
+      const swing=smooth(clamp((t-.37)/.35,0,1));
+      const step=smooth(clamp((t-.60)/.40,0,1));
+      const scale=Math.pow(close,approach)*Math.pow(finish/close,step);
+      scene.style.setProperty("--intro-scale",scale.toFixed(5));
+      scene.style.setProperty("--intro-x",(dx*scale*approach).toFixed(3)+"px");
+      scene.style.setProperty("--intro-y",(dy*scale*approach).toFixed(3)+"px");
+      scene.style.setProperty("--intro-angle",(-100*swing).toFixed(3)+"deg");
+      const photoScale=mix(.86,1.055,step)/scale;
+      scene.style.setProperty("--intro-photo-width",w*photoScale+"px");
+      scene.style.setProperty("--intro-photo-height",h*photoScale+"px");
+      if(t>=.37) scene.classList.add("intro-opening-active");
+      experience.style.setProperty("--intro-reveal",smooth(clamp((t-.86)/.14,0,1)));
+    });
+    setView("room");
+  } finally {
+    experience.classList.remove("intro-travel");
+    experience.style.removeProperty("--intro-reveal");
+    scene.classList.remove("intro-opening-active");
+    for(const key of ["--intro-angle","--intro-x","--intro-y","--intro-scale","--intro-photo-width","--intro-photo-height","--intro-crop"]) scene.style.removeProperty(key);
+    setBusy(false);
+  }
+  if(view==="room") $("room-title").focus({preventScroll:true});
 };
 $("home").onclick=home;
 $("restart").onclick=()=>{ document.querySelectorAll("dialog[open]").forEach((d)=>d.close()); home(); };
@@ -1549,7 +1554,7 @@ else document.addEventListener("pointermove",function once(event){
   const veil = $("loader");
   const count = veil?.querySelector(".loader-count");
   if (veil) {
-    const files = ["moette/midjourney-wardrobe.png?v=20261214","moette/midjourney-door-left.png?v=20261214","moette/midjourney-door-right.png?v=20261214","moette/v3-wall.jpg?v=20261214",entrance];
+    const files = ["moette/intro-original-full.webp?v=20261214c", "moette/v3-wall.jpg?v=20261214",entrance];
     let loaded = 0, shown = 0, done = false;
     const started = performance.now();
     files.forEach((file)=>preload(file).then(()=>{ loaded++; }));
