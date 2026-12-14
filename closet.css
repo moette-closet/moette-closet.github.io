@@ -242,13 +242,13 @@ body[data-view=intro] .masthead { visibility: hidden; }
 #intro-scene.intro-opening-active .intro-opening { visibility: visible; }
 .intro-room { position: absolute; inset: 0; overflow: hidden; }
 .intro-room img {
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  position: absolute; left: calc(50% + var(--intro-photo-x,0px)); top: calc(50% + var(--intro-photo-y,0px)); translate: -50% -50%;
   width: var(--intro-photo-width,100%); height: var(--intro-photo-height,100%);
   max-width: none; display: block; object-fit: cover; object-position: var(--intro-crop,50%) 50%;
 }
 .intro-leaf {
   position: absolute; top: 0; bottom: 0; width: 50%;
-  background-image: url("moette/intro-original-full.webp?v=20261214c");
+  background-image: url("moette/intro-scene.jpg?v=20261214f");
   background-size: 1073.71794872% 192.02453988%;
   background-repeat: no-repeat; backface-visibility: visible;
 }

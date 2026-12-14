@@ -523,7 +523,7 @@ function prepareRoom(next) {
   $("image-world").style.setProperty("--crop-x",room.crop*100+"%");
   // The letter photo has a lower floor area than the other rooms. Keep the envelope and
   // its wall composition in the visual center instead of letting the floor dominate on entry.
-  $("image-world").style.setProperty("--crop-y",next===0 ? "36%" : "50%");
+  $("image-world").style.setProperty("--crop-y","50%");
   $("image-world").style.setProperty("--photo-origin","50% 49%");
   $("room-ko").textContent=room.ko;
   splitText($("room-title"),room.name);
@@ -850,9 +850,11 @@ $("enter").onclick=async ()=>{
       scene.style.setProperty("--intro-scale",scale.toFixed(5));
       // The door opening sits below the room photo's center. Let that offset dissolve before
       // the handoff so the room does not enter from the sill and then jump upward.
-      const settle=1-smooth(clamp((t-.42)/.42,0,1));
+      const settle=1;
       scene.style.setProperty("--intro-x",(dx*scale*approach*settle).toFixed(3)+"px");
       scene.style.setProperty("--intro-y",(dy*scale*approach*settle).toFixed(3)+"px");
+      scene.style.setProperty("--intro-photo-x",(dx*(1-approach)).toFixed(3)+"px");
+      scene.style.setProperty("--intro-photo-y",(dy*(1-approach)).toFixed(3)+"px");
       scene.style.setProperty("--intro-angle",(-100*swing).toFixed(3)+"deg");
       const photoScale=mix(.86,1.055,step)/scale;
       scene.style.setProperty("--intro-photo-width",w*photoScale+"px");
