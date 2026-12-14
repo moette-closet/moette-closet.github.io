@@ -840,17 +840,20 @@ $("enter").onclick=async ()=>{
       // First approach the intact photograph; then swing both doors out; finally pass the threshold.
       const approach=smooth(clamp(t/.37,0,1));
       const swing=smooth(clamp((t-.37)/.35,0,1));
-      const step=smooth(clamp((t-.60)/.40,0,1));
+      const step=smooth(clamp((t-.66)/.34,0,1));
       const scale=Math.pow(close,approach)*Math.pow(finish/close,step);
       scene.style.setProperty("--intro-scale",scale.toFixed(5));
-      scene.style.setProperty("--intro-x",(dx*scale*approach).toFixed(3)+"px");
-      scene.style.setProperty("--intro-y",(dy*scale*approach).toFixed(3)+"px");
+      // The door opening sits below the room photo's center. Let that offset dissolve before
+      // the handoff so the room does not enter from the sill and then jump upward.
+      const settle=1-smooth(clamp((t-.42)/.42,0,1));
+      scene.style.setProperty("--intro-x",(dx*scale*approach*settle).toFixed(3)+"px");
+      scene.style.setProperty("--intro-y",(dy*scale*approach*settle).toFixed(3)+"px");
       scene.style.setProperty("--intro-angle",(-100*swing).toFixed(3)+"deg");
       const photoScale=mix(.86,1.055,step)/scale;
       scene.style.setProperty("--intro-photo-width",w*photoScale+"px");
       scene.style.setProperty("--intro-photo-height",h*photoScale+"px");
       if(t>=.37) scene.classList.add("intro-opening-active");
-      experience.style.setProperty("--intro-reveal",smooth(clamp((t-.86)/.14,0,1)));
+      experience.style.setProperty("--intro-reveal",smooth(clamp((t-.78)/.22,0,1)));
     });
     setView("room");
   } finally {
