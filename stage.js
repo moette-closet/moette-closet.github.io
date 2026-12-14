@@ -76,6 +76,14 @@ function applyPhoto(loader,url,material,targetAspect,focus,onReady) {
       const ctx=toned.getContext("2d");
       ctx.filter="saturate(.80) contrast(.92) brightness(1.03)";
       ctx.drawImage(source,0,0);
+      if (!("filter" in CanvasRenderingContext2D.prototype)) {
+        const pixels=ctx.getImageData(0,0,toned.width,toned.height), d=pixels.data;
+        for (let p=0;p<d.length;p+=4) {
+          const l=.2126*d[p]+.7152*d[p+1]+.0722*d[p+2];
+          for (let c=0;c<3;c++) d[p+c]=((l+.8*(d[p+c]-l))*.92+255*.04)*1.03;
+        }
+        ctx.putImageData(pixels,0,0);
+      }
       texture.dispose();
       texture=new THREE.CanvasTexture(toned);
     }
