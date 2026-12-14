@@ -234,6 +234,11 @@ body[data-view=intro] .masthead { visibility: hidden; }
   border-radius: 7px; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 #enter:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.wardrobe-cue { position: absolute; left: 50%; top: 52%; width: 22px; height: 22px; transform: translate(-50%,-50%); pointer-events: none; border: 1px solid #fff9; border-radius: 50%; background: radial-gradient(circle,#fff 0 8%,#fff8 18%,#fff0 65%); box-shadow: 0 0 0 6px #fff2,0 0 22px #fff8; animation: wardrobe-beacon 2.8s ease-in-out infinite; transition: opacity .25s ease; }
+.wardrobe-cue::after { content: ""; position: absolute; inset: 5px; background: #fff; clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+@keyframes wardrobe-beacon { 0%,100% { opacity: .6; transform: translate(-50%,-50%) scale(.88); } 50% { opacity: 1; transform: translate(-50%,-50%) scale(1.1); } }
+.intro-travel .wardrobe-cue { opacity: 0; animation: none; }
+@media (prefers-reduced-motion: reduce) { .wardrobe-cue { animation: none; } }
 .intro-opening {
   position: absolute; left: 40.65671642%; top: 13.52502662%; width: 18.62686567%; height: 52.07667732%;
   display: block; background: #e0c9d6; perspective: clamp(300px,65vw,900px);
