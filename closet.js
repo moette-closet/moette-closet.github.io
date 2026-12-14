@@ -298,7 +298,7 @@ function preload(url) {
 
 function loadStage() {
   if (!stageLoad) {
-    stageLoad = import("./stage.js?v=collection-final2").then(({createStage})=>{
+    stageLoad = import("./stage.js?v=collection-space3").then(({createStage})=>{
       stage = createStage($("stage"),rooms,{space,ajar,threshold});
       draw();
     }).catch(()=>{
@@ -519,7 +519,7 @@ function prepareRoom(next) {
   $("room-hotspots").style.opacity="";
   $("image-plane").style.transition="";
   $("scene-photo").src=room.photo;
-  $("image-world").style.setProperty("--room-photo-filter",next===1 ? "saturate(.80) contrast(.92) brightness(1.03)" : "none");
+  $("image-world").style.setProperty("--room-photo-filter",next===1 ? "saturate(.80) contrast(.88) brightness(1.03)" : "none");
   neutralLook();
   $("image-world").style.setProperty("--crop-x",room.crop*100+"%");
   $("image-world").style.setProperty("--photo-origin","50% 49%");
@@ -648,7 +648,7 @@ function focusDoor(next) {
 for (const [i,room] of rooms.entries()) {
   const node=make("div","","fallback-portal");
   node.append(image(room.photo.replace("moette/","")),make("span",null,"fallback-door-left"),make("span",null,"fallback-door-right"));
-  if (i===1) node.querySelector("img").style.filter="saturate(.80) contrast(.92) brightness(1.03)";
+  if (i===1) node.querySelector("img").style.filter="saturate(.80) contrast(.88) brightness(1.03)";
   $("fallback-wall").append(node);
   const dot=button("",()=>slideTo(i));
   dot.setAttribute("aria-label",room.ko+" 문");

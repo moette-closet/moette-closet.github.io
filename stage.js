@@ -74,13 +74,13 @@ function applyPhoto(loader,url,material,targetAspect,focus,onReady) {
       const toned=document.createElement("canvas");
       toned.width=source.width; toned.height=source.height;
       const ctx=toned.getContext("2d");
-      ctx.filter="saturate(.80) contrast(.92) brightness(1.03)";
+      ctx.filter="saturate(.80) contrast(.88) brightness(1.03)";
       ctx.drawImage(source,0,0);
       if (!("filter" in CanvasRenderingContext2D.prototype)) {
         const pixels=ctx.getImageData(0,0,toned.width,toned.height), d=pixels.data;
         for (let p=0;p<d.length;p+=4) {
           const l=.2126*d[p]+.7152*d[p+1]+.0722*d[p+2];
-          for (let c=0;c<3;c++) d[p+c]=((l+.8*(d[p+c]-l))*.92+255*.04)*1.03;
+          for (let c=0;c<3;c++) d[p+c]=((l+.8*(d[p+c]-l))*.88+255*.06)*1.03;
         }
         ctx.putImageData(pixels,0,0);
       }
@@ -330,7 +330,10 @@ export function createStage(surface,rooms,{space,ajar,threshold}) {
       const selected=i===next.openIndex;
       mesh.visible=next.z>=1 || next.openIndex<0 || selected;
       const aspect=texture.image.width/texture.image.height;
-      const centeredHeight=2*Math.max(top-2.30,2.30-bottom)*projection;
+      const exterior=i===1 ? THREE.MathUtils.smoothstep(next.z,threshold,threshold+4) : 0;
+      const framingCenter=THREE.MathUtils.lerp(2.30,(top+bottom)/2,exterior);
+      mesh.position.y=2.30+(framingCenter-2.30)*projection;
+      const centeredHeight=2*Math.max(top-framingCenter,framingCenter-bottom)*projection;
       const apertureHeight=Math.min(centeredHeight,viewHeight*(selected?1.01:2));
       const apertureWidth=(right-left)*projection;
       const visibleWidth=Math.min(apertureWidth,viewHeight*camera.aspect);
