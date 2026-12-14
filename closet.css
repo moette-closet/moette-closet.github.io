@@ -2126,7 +2126,16 @@ html body #detail[data-frame="invite"] .title-art { mix-blend-mode: multiply; fi
 .idle-return button { border: 1px solid #cfadbe; border-radius: 24px; min-height: 46px; padding: 10px 16px; font: inherit; font-size: 14px; cursor: pointer; }
 .idle-return p { font-size: 18px; margin-bottom: 20px; word-break: keep-all; text-wrap: balance; }
 html body .idle-return button.chip { min-height: 50px; padding: 13px 18px; font-size: 16px; color: var(--deep); border-radius: 9px; background: radial-gradient(10px 6px at 15% 25%,#fff,#fff0),linear-gradient(180deg,#ffffffe0,#ffffff65 45%,#fce0ec75); border: 1px solid #fff7fb; box-shadow: inset 0 1.5px 0 #fff,inset 0 -7px 12px -6px #fff9,0 3px 7px #704b6326; }
-html body .idle-return .idle-stay.chip { font-weight: 600; outline: 1px solid #b98da5; outline-offset: 2px; }
+html body .idle-return .idle-stay.chip { font-weight: 600; outline: 1px solid #e3b5cd; outline-offset: 2px; }
+html body .idle-return button.chip {
+  color: #8a536d !important;
+  border: 1px solid rgba(255,246,250,.95) !important;
+  background: radial-gradient(8px 5px at 15% 26%,#fff 0%,#ffffff8c 45%,#fff0 100%),radial-gradient(4px 3px at 23% 24%,#ffffffe6,#fff0),radial-gradient(45% 70% at 82% 115%,#ffffff73,#fff0 70%),linear-gradient(180deg,#ffffffc7 0%,#ffffff52 44%,#ffffff0a 50%,#fff0 100%),linear-gradient(180deg,#fff0f680,#fce0ec42) !important;
+  background-color: #fce8f159 !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1.5px 0 #fff,inset 0 0 0 1px #ffffff59,inset 0 -8px 14px -6px #ffffff8c,inset 0 -1px 0 #f2c4d84d,0 4px 12px #b0577f1a,0 1px 3px #5c3e521a !important;
+}
 @media (max-width: 480px) { .idle-return-actions { flex-direction: column-reverse; } }
 
 /* Larger, readable display controls, keeping the existing heart artwork. */
