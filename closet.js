@@ -940,6 +940,7 @@ const TITLE_ART = {
   "Dear you,": "title-dear-you.png?v=20261214",
   "The menu.": "title-the-menu.png?v=20261214",
   "See you at Moette.": "title-see-you.png?v=20261214",
+  "The Invitation": "title-the-invitation.png?v=invite-latest1",
   "Photo diary.": "title-photo-diary.png?v=20261214",
   "The closet.": "title-the-closet.png?v=20261214",
   "The Atelier": "title-the-atelier.png?v=20261214",
@@ -1079,7 +1080,7 @@ function showLetter() {
 function lookCard(i) {
   const f=lookFacts(i);
   const card=button("",()=>displayLook(i),"menu-card");
-  card.append(html("span","menu-ph",`<img src="moette/look0${i+1}.webp" alt="" loading="lazy">`),
+  card.append(html("span","menu-ph",`<i class="aura"></i><img src="moette/look0${i+1}.webp" alt="" loading="lazy">`),
     html("span","menu-meta",`<span class="en no">Look 0${i+1}</span><b>${looks[i][0]}</b><span class="en name-en">${looks[i][1]}</span><span class="menu-comp">${f.sheet} · ${f.cream} · ${f.deco}</span><span class="menu-kcal">${f.kcal} kcal · 당류 ${f.sugar} g</span>`));
   return card;
 }
@@ -1105,8 +1106,8 @@ function stickyTabs(sentinel,shell,tabs) {
     if (stuck) {
       const r=shell.getBoundingClientRect();
       shell.style.height=r.height+"px";
-      tabs.style.left=r.left+"px";
-      tabs.style.width=r.width+"px";
+      tabs.style.left=(r.left+14)+"px";
+      tabs.style.width=(r.width-28)+"px";
       tabs.classList.add("is-stuck");
     } else {
       tabs.classList.remove("is-stuck");
@@ -1118,8 +1119,8 @@ function stickyTabs(sentinel,shell,tabs) {
   addEventListener("resize",()=>{
     if (!tabs.classList.contains("is-stuck")) return;
     const r=shell.getBoundingClientRect();
-    tabs.style.left=r.left+"px";
-    tabs.style.width=r.width+"px";
+    tabs.style.left=(r.left+14)+"px";
+    tabs.style.width=(r.width-28)+"px";
   });
 }
 function openMenu(focus) {
@@ -1135,7 +1136,7 @@ function openMenu(focus) {
   const g2=make("div","","menu-grid three"); [4,5,6].forEach((i)=>g2.append(lookCard(i))); sea.append(g2);
   const own=make("section","","menu-sec");
   own.id="menu-own";
-  own.append(html("div","menu-sec-head",`<h3><span class="en">Make your own</span> 커스텀 종류</h3><p>시트 1 · 크림 1 · 장식은 최대 3개까지</p>`));
+  own.append(html("div","menu-sec-head",`<h3><span class="en">Make your own</span> 커스텀 종류</h3>`));
   const ing=make("div","","ing-grid");
   ing.append(ingredientCol("시트","A · Fabric",SHEETS),ingredientCol("크림","B · Dress",CREAMS),ingredientCol("장식","C · Accessory",DECOS));
   own.append(ing);
@@ -1150,14 +1151,25 @@ function openMenu(focus) {
   stickyTabs(tabsSentinel,tabsShell,tabs);
   openWide("THE COLLECTION · MENU","The menu.",board,
     actions(primary("아틀리에에서 직접 입히기",()=>{ $("detail").close(); openAtelier(); })));
-  if (focus) requestAnimationFrame(()=>document.getElementById("menu-"+focus)?.scrollIntoView({block:"start"}));
+  if (focus) {
+    // jump to that part of the board (the popup is still sliding in and the pictures are still sizing themselves, so it is repeated a few times)
+    const scroller=$("detail");
+    const go=()=>{
+      const sec=document.getElementById("menu-"+focus);
+      if (!sec) return;
+      const top=sec.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop;
+      scroller.scrollTop=Math.max(0,top-80);
+    };
+    requestAnimationFrame(go);
+    [120,350,800].forEach((ms)=>setTimeout(go,ms));
+  }
 }
 function displayLook(i) {
   $("detail").dataset.frame="look";
   const [name,english]=looks[i];
   const f=lookFacts(i);
   const body=make("div","","look-detail");
-  body.append(html("div","look-ph",`<img src="moette/look0${i+1}.webp" alt="${name}">`),
+  body.append(html("div","look-ph",`<i class="aura"></i><img src="moette/look0${i+1}.webp" alt="${name}">`),
     html("div","look-info",`<p class="en look-en">${english}</p><p class="sec-copy">${f.line}</p>
       <dl><dt>A 시트</dt><dd>${f.sheet}</dd><dt>B 크림</dt><dd>${f.cream}</dd><dt>C 장식</dt><dd>${f.deco}</dd></dl>
       <p class="menu-kcal big">${f.kcal} kcal · 당류 ${f.sugar} g</p>`));
@@ -1388,7 +1400,7 @@ function showInvitation() {
       <figcaption>약도 · 실제 축척과 다를 수 있어요</figcaption>
     </figure>`));
   ticket.append(spaceGuide(),actions(primary("일정 파일 받기",saveCalendar)));
-  openWide("MOETTE POP-UP INVITATION","See you at Moette.",ticket);
+  openWide("MOETTE POP-UP INVITATION","The Invitation",ticket);
 }
 
 // The Letter room opens on the wide room. "편지 확인" pushes in on the envelope, dissolves to the
