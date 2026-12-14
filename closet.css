@@ -248,7 +248,7 @@ body[data-view=intro] .masthead { visibility: hidden; }
 }
 .intro-leaf {
   position: absolute; top: 0; bottom: 0; width: 50%;
-  background-image: url("moette/intro-original-full.webp?v=20261214c");
+  background-image: url("moette/intro-scene.jpg?v=claude-original1");
   background-size: 1073.71794872% 192.02453988%;
   background-repeat: no-repeat; backface-visibility: visible;
 }
