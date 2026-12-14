@@ -42,7 +42,7 @@ button:disabled { cursor: default; opacity: .42; }
 body[data-view=room] #image-world { opacity: 1; }
 #image-plane { transform-origin: var(--photo-origin,50% 48%); }
 #image-plane { transform: translate(var(--photo-x,0px),var(--photo-y,0px)) scale(var(--photo-scale,1.055)); transition: transform .42s cubic-bezier(.2,.65,.25,1); }
-#scene-photo { width: 100%; height: 100%; object-fit: cover; object-position: var(--crop-x,50%) var(--crop-y,50%); display: block; }
+#scene-photo { width: 100%; height: 100%; object-fit: cover; object-position: var(--crop-x,50%) 50%; display: block; }
 body[data-view=intro] #scene-photo { object-position: 50% 50%; }
 .screen-light { pointer-events: none; background: linear-gradient(0deg,#fff6fb72,transparent 18%); }
 body[data-view=intro] .screen-light { background: linear-gradient(0deg,#fcf5fa9d,transparent 35%); }
@@ -242,13 +242,13 @@ body[data-view=intro] .masthead { visibility: hidden; }
 #intro-scene.intro-opening-active .intro-opening { visibility: visible; }
 .intro-room { position: absolute; inset: 0; overflow: hidden; }
 .intro-room img {
-  position: absolute; left: calc(50% + var(--intro-photo-x,0px)); top: calc(50% + var(--intro-photo-y,0px)); translate: none; transform: translate(-50%,-50%);
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
   width: var(--intro-photo-width,100%); height: var(--intro-photo-height,100%);
   max-width: none; display: block; object-fit: cover; object-position: var(--intro-crop,50%) 50%;
 }
 .intro-leaf {
   position: absolute; top: 0; bottom: 0; width: 50%;
-  background-image: url("moette/intro-scene.jpg?v=20261214f");
+  background-image: url("moette/intro-original-full.webp?v=20261214c");
   background-size: 1073.71794872% 192.02453988%;
   background-repeat: no-repeat; backface-visibility: visible;
 }
