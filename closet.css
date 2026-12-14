@@ -2120,12 +2120,19 @@ html body #detail .menu-card { background: linear-gradient(180deg, #fdf0f6 0%, #
 
 html body #detail[data-frame="invite"] .title-art { mix-blend-mode: multiply; filter: brightness(1.12) drop-shadow(0 2px 3px rgba(142,108,128,.12)); }
 
-.idle-return { position: fixed; z-index: 10000; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); box-sizing: border-box; width: min(440px, calc(100vw - 32px)); padding: 20px; border: 1px solid #dcc6d2; border-radius: 18px; background: #fff8fc; color: #634854; box-shadow: 0 10px 35px #54384630; text-align: center; pointer-events: auto; }
+.idle-return { position: fixed; z-index: 10000; left: 50%; top: 50%; bottom: auto; transform: translate(-50%,-50%); box-sizing: border-box; width: min(480px, calc(100vw - 32px)); padding: 28px 24px; border: 1px solid #fff5fa; border-radius: 20px; background: linear-gradient(155deg,#fffafdeF,#f5e5eeF5); color: #6e4d60; box-shadow: inset 0 2px 1px #fff,0 14px 38px #54384630,0 0 0 100vmax #38263235; text-align: center; pointer-events: auto; }
 .idle-return p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; }
 .idle-return-actions { display: flex; gap: 10px; justify-content: center; }
 .idle-return button { border: 1px solid #cfadbe; border-radius: 24px; min-height: 46px; padding: 10px 16px; font: inherit; font-size: 14px; cursor: pointer; }
-.idle-return .idle-home { background: #876271; color: #fff; }
-.idle-return .idle-stay { background: #fff; color: #634854; }
+.idle-return p { font-size: 18px; margin-bottom: 20px; word-break: keep-all; text-wrap: balance; }
+html body .idle-return button.chip { min-height: 50px; padding: 13px 18px; font-size: 16px; color: var(--deep); border-radius: 9px; background: radial-gradient(10px 6px at 15% 25%,#fff,#fff0),linear-gradient(180deg,#ffffffe0,#ffffff65 45%,#fce0ec75); border: 1px solid #fff7fb; box-shadow: inset 0 1.5px 0 #fff,inset 0 -7px 12px -6px #fff9,0 3px 7px #704b6326; }
+html body .idle-return .idle-stay.chip { font-weight: 600; outline: 1px solid #b98da5; outline-offset: 2px; }
+@media (max-width: 480px) { .idle-return-actions { flex-direction: column-reverse; } }
+
+/* Larger, readable display controls, keeping the existing heart artwork. */
+html body .utilities .chip { width: 104px; height: 88px; min-height: 56px; font-size: 15px; font-weight: 600; padding: 0 0 8px; text-shadow: 0 1px 1px #fff9; }
+html body .utilities { gap: 5px; }
+@media (max-width: 560px) { html body .utilities .chip { width: 82px; height: 72px; font-size: 12px; padding-bottom: 6px; } }
 
 /* Keep Korean phrases together while allowing long Latin names to fit. */
 html body dialog.panel { word-break: keep-all; overflow-wrap: break-word; }

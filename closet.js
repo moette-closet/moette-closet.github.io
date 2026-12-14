@@ -641,7 +641,7 @@ async function home() {
 
 // Reset the shared display for the next visitor after 60 seconds without interaction.
 {
-  const idleMs=60000, noticeMs=5000;
+  const idleMs=45000, noticeMs=5000;
   let lastActivity=Date.now(), warningAt=0, returning=false;
   const notice=make("section","","idle-return");
   notice.setAttribute("role","status");
@@ -658,7 +658,7 @@ async function home() {
     await home();
     lastActivity=Date.now(); returning=false;
   };
-  choices.append(button("처음으로 돌아가기",returnHome,"idle-home"),button("계속 둘러보기",resume,"idle-stay"));
+  choices.append(button("처음으로 돌아가기",returnHome,"chip idle-home"),button("계속 둘러보기",resume,"chip idle-stay"));
   notice.append(copy,choices);
   const activity=(event)=>{
     if (event && notice.contains(event.target)) return;
