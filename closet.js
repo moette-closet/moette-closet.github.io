@@ -521,6 +521,9 @@ function prepareRoom(next) {
   $("scene-photo").src=room.photo;
   neutralLook();
   $("image-world").style.setProperty("--crop-x",room.crop*100+"%");
+  // The letter photo has a lower floor area than the other rooms. Keep the envelope and
+  // its wall composition in the visual center instead of letting the floor dominate on entry.
+  $("image-world").style.setProperty("--crop-y",next===0 ? "36%" : "50%");
   $("image-world").style.setProperty("--photo-origin","50% 49%");
   $("room-ko").textContent=room.ko;
   splitText($("room-title"),room.name);
