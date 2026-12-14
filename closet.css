@@ -2154,5 +2154,17 @@ html body dialog.panel :is(h2,h3,h4,.sec-head,.menu-meta b,.zero-card b) { text-
 html body dialog.panel :is(.sec-copy,.invite-card > p,.review-text,.menu-meta > *,figcaption) { white-space: normal; }
 html body dialog.panel :is(.zero-card,.play-steps li,.menu-meta,.visit-info,.review-card,.sec-head > div) { min-width: 0; }
 html body #detail .zero-card:nth-child(n) { height: auto !important; overflow: visible !important; }
+html body #detail .zero-card:nth-child(n) {
+  display: flex !important; flex-direction: column; justify-content: center !important;
+  box-sizing: border-box; border-width: 0 !important;
+  min-height: 86px !important; padding: 18px 24px 18px 76px !important;
+  border-image-width: 48px 24px 16px 68px !important;
+}
+html body #detail .zero-card:nth-child(n) b { margin: 0 0 4px !important; }
+html body #detail .zero-card:nth-child(n) span { margin: 0 !important; }
+html body #detail .sec-copy, html body #detail .play-steps li span {
+  word-break: keep-all !important; overflow-wrap: normal !important; line-break: strict;
+  white-space: normal; text-wrap: pretty;
+}
 html body dialog.panel :is(.review-card,.menu-meta,.play-steps li) { height: auto; }
 html body dialog.panel .atelier-note { white-space: normal; text-wrap: pretty; }

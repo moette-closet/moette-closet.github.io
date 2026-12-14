@@ -22,7 +22,7 @@ const image = (file, alt = "", className) => {
 const rooms = [
   { name:"The Letter", ko:"편지", photo:"moette/angelcore-letter.jpg?v=20261214", crop:.50,
     hint:"안녕하세요 공주님!\n모에트에서 편지가 도착했어요! 한번 열어 볼까요?",
-    spots:[[.50,.555,"+","편지 확인","letter"],[.90,.68,"+","내부 둘러보기","hall"]] },
+    spots:[[.50,.555,"+","편지 확인","letter"]] },
   { name:"The Collection", ko:"콜렉션", photo:"moette/collection-room-rectangular.webp?v=20261214d", crop:.50,
     hint:"아카이브 양쪽에 시그니처 룩과 시즌 룩이 걸려 있어요. 마음에 드는 룩을 골라 보세요.",
     spots:[[.205,.44,"+","시그니처 룩","signature"],[.795,.44,"+","시즌 룩","season"]] },
