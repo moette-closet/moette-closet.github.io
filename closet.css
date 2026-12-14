@@ -1941,3 +1941,67 @@ body[data-view=intro] .screen-light { opacity: 0; }
 /* Entrance only: full-bleed without cutting the source's edges. All moving layers share the same normalized frame. */
 html:has(body[data-view=intro]) { padding: 0; }
 body[data-view=intro] #experience { position: fixed; inset: 0; width: 100%; height: 100%; min-height: 0; }
+/* ===== v102(b) : archive model-cut album: two rows that auto-scroll like the old marquee, photos keep their own natural width (no forced crop); guest reviews: two auto-scrolling rows of text-only cards, each stuck on at its own slightly hand-placed angle ===== */
+html body .album-grid { overflow: visible !important; margin-inline: 0 !important; padding: 0 !important; mask-image: none !important; }
+
+html body .model-wall-rows {
+  display: grid; gap: 14px; overflow: hidden;
+  padding: 20px 0 24px; margin: 0 calc(clamp(14px,3.8vw,51px) * -1);
+  background: repeating-linear-gradient(0deg,#f2e3ed 0 1px,transparent 1px 30px), linear-gradient(180deg,#fbf1f6,#f5e8f1);
+  border-radius: 16px; box-shadow: inset 0 2px 6px #5b2e4a1a;
+  mask-image: linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  -webkit-mask-image: linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+}
+html body .model-row { display: flex; align-items: center; gap: 16px; width: max-content; padding: 0 18px; animation: wall-scroll-l 46s linear infinite; }
+html body .model-row.rev { animation-name: wall-scroll-r; animation-duration: 52s; }
+html body .model-wall-rows:hover .model-row, html body .model-wall-rows:focus-within .model-row { animation-play-state: paused; }
+@keyframes wall-scroll-l { to { transform: translate3d(calc(-50% - 8px),0,0); } }
+@keyframes wall-scroll-r { from { transform: translate3d(calc(-50% - 8px),0,0); } to { transform: none; } }
+html body .model-pin {
+  flex: none; position: relative; border: 0; padding: 7px 7px 20px; background: #fff;
+  box-shadow: 0 8px 18px #5b2e4a26, 0 1px 0 #fff inset;
+  transition: transform .25s var(--silk), box-shadow .25s var(--silk);
+}
+html body .model-pin img { display: block; height: clamp(140px,19vw,205px); width: auto; max-width: 280px; object-fit: cover; }
+html body .model-pin:nth-child(3n+1) { rotate: -1.4deg; }
+html body .model-pin:nth-child(3n+2) { rotate: 1deg; }
+html body .model-pin:nth-child(3n+3) { rotate: -.6deg; }
+html body .model-pin:hover, html body .model-pin:focus-visible { rotate: 0deg; translate: 0 -4px; z-index: 2; box-shadow: 0 14px 28px #5b2e4a3d; }
+html body .model-pin::before {
+  content: ""; position: absolute; left: 50%; top: -9px; translate: -50% 0; width: 34px; height: 16px; z-index: 1;
+  background: linear-gradient(180deg,#ffffffcc,#ffffff66); border: 1px solid #ffffff99; box-shadow: 0 2px 4px #5b2e4a26;
+  rotate: -3deg;
+}
+@media (max-width: 700px) { html body .model-pin img { height: clamp(108px,30vw,148px); } html body .model-wall-rows { padding: 16px 0 20px; } }
+
+html body .review-wall-rows {
+  display: grid; gap: 12px; overflow: hidden; padding: 6px 0 10px;
+  mask-image: linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  -webkit-mask-image: linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+}
+html body .review-row { display: flex; gap: 12px; width: max-content; padding: 4px; animation: wall-scroll-l 58s linear infinite; }
+html body .review-row.rev { animation-name: wall-scroll-r; animation-duration: 64s; }
+html body .review-wall-rows:hover .review-row, html body .review-wall-rows:focus-within .review-row { animation-play-state: paused; }
+html body .review-card {
+  flex: none; width: clamp(170px,19vw,228px); margin: 0; padding: 11px 13px; background: #fff;
+  border: 1px solid #f0dfe9; border-radius: 10px; box-shadow: 0 4px 12px #5b2e4a14;
+  display: grid; gap: 4px; white-space: normal;
+  transition: transform .2s var(--silk), box-shadow .2s var(--silk);
+}
+html body .review-card:nth-child(4n+1) { rotate: -1.6deg; }
+html body .review-card:nth-child(4n+2) { rotate: 1.1deg; }
+html body .review-card:nth-child(4n+3) { rotate: -.7deg; }
+html body .review-card:nth-child(4n+4) { rotate: 1.4deg; }
+html body .review-card:hover { rotate: 0deg; translate: 0 -3px; z-index: 2; box-shadow: 0 10px 20px #5b2e4a26; }
+html body .review-who { font-size: .78rem; color: #b0577f; font-weight: 600; margin: 0; }
+html body .review-text { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--ink); }
+html body .review-stars { font-size: .9rem; letter-spacing: .08em; color: #e3a0bd; }
+html body .review-card.stars-only { justify-items: start; align-content: center; min-height: 54px; }
+html body .review-card.stars-only .review-stars { font-size: 1.1rem; }
+@media (max-width: 700px) { html body .review-card { width: clamp(140px,40vw,180px); } }
+@media (prefers-reduced-motion: reduce) {
+  html body .model-row, html body .review-row { animation: none; overflow-x: auto; }
+  html body .model-wall-rows, html body .review-wall-rows { overflow-x: auto; }
+}
+
+html body .album { padding-top: 26px; }

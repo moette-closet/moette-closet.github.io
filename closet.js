@@ -1183,20 +1183,34 @@ function openAtelier(look = null) {
 
 /* ---------- 04 · photo diary: purikura booth + auto-scrolling archive ---------- */
 const FRAMES = [
-  { key:"wing", name:"Angel Wing", ko:"엔젤 윙", shots:["diary-18.webp?v=20261214","diary-19.webp?v=20261214"] },
-  { key:"star", name:"Pearl Star", ko:"펄 스타", shots:["diary-20.webp?v=20261214","puri-star-2b.webp?v=20261214"] },
-  { key:"ribbon", name:"Ribbon Curtain", ko:"리본 커튼", shots:["puri-ribbon-1.webp?v=20261214","puri-ribbon-2.webp?v=20261214"] },
-  { key:"heart", name:"Lace Heart", ko:"레이스 하트", shots:["puri-heart-1.webp?v=20261214","puri-heart-2b.webp?v=20261214"] },
+  { key:"wing", name:"Angel Wing", ko:"엔젤 윙", shots:["diary-18.webp","puri-wing-2d.webp"] },
+  { key:"star", name:"Pearl Star", ko:"펄 스타", shots:["diary-20.webp","puri-star-2b.webp"] },
+  { key:"ribbon", name:"Ribbon Curtain", ko:"리본 커튼", shots:["puri-ribbon-1f.webp","puri-ribbon-2e.webp"] },
+  { key:"heart", name:"Lace Heart", ko:"레이스 하트", shots:["puri-heart-1e.webp","puri-heart-2b.webp"] },
 ];
 const ALBUM = {
-  model: ["model-1.png?v=20261214","diary-15.webp?v=20261214","campaign-friends.webp?v=20261214","model-2.png?v=20261214","diary-01.webp?v=20261214","diary-17.webp?v=20261214","model-3.png?v=20261214","diary-06.webp?v=20261214","diary-16.webp?v=20261214","campaign-booth.webp?v=20261214","diary-13.webp?v=20261214","diary-12.webp?v=20261214"].map((file)=>({file})),
+  model: ["diary-extra-01.png","diary-extra-19.png","model-1.png","diary-extra-03.png","diary-15.webp","diary-extra-17.png","campaign-friends.webp","diary-extra-02.png","diary-extra-14.png","model-2.png","diary-extra-08.png","diary-01.webp","diary-extra-06.png","diary-17.webp","diary-extra-20.png","diary-extra-10.png","model-3.png","diary-extra-13.png","diary-06.webp","diary-extra-18.png","diary-16.webp","diary-extra-09.png","diary-extra-04.png","campaign-booth.webp","diary-extra-07.png","diary-13.webp","diary-extra-11.png","diary-extra-12.png","diary-12.webp","diary-extra-15.png","diary-extra-05.png","diary-extra-16.png"].map((file)=>({file})),
   guest: [
-    {file:"diary-18.webp?v=20261214",who:"@yu***",text:"진짜 옷장 속으로 들어가는 기분이었어요!!"},
-    {file:"diary-12.webp?v=20261214",who:"@so***",text:"저당인 것 보고 너무 맛있어서 하나 더 시켰어요. 죄책감 없이 먹을 수 있어서 좋았어요."},
-    {file:"diary-20.webp?v=20261214",who:"@ha***",text:"새로운 브랜드를 알게 돼서 좋아요."},
-    {file:"diary-19.webp?v=20261214",who:"@mi***",text:"구경 잘하고 갑니다!"},
-    {file:"diary-14.webp?v=20261214",who:"@je***",text:"귀여워요!!!"},
-    {file:"puri-heart-2.webp?v=20261214",who:"@da***",text:"친구랑 사진 찍고 재미있게 놀았어요 ㅎㅎ"},
+    {who:"@yu***",text:"진짜 옷장 속으로 들어가는 기분이었어요!!",stars:5},
+    {who:"@so***",text:"저당인 것 보고 너무 맛있어서 하나 더 시켰어요. 죄책감 없이 먹을 수 있어서 좋았어요.",stars:5},
+    {who:"@ha***",text:"새로운 브랜드를 알게 돼서 좋아요.",stars:4},
+    {who:"@mi***",text:"구경 잘하고 갑니다!"},
+    {who:"@je***",text:"귀여워요!!!",stars:5},
+    {who:"@da***",text:"친구랑 사진 찍고 재미있게 놀았어요 ㅎㅎ"},
+    {who:"@so_yeon",text:"사쟅님이 친절하셔서 더 기분 좋게 구경했어요.",stars:5},
+    {who:"@jiwoo_d",text:"사진 찍기 좋은 포토존이었어요 추천해요!"},
+    {who:"@emily_k",text:"Such a dreamy little pop-up, the cupcakes were adorable!",stars:5},
+    {who:"@sophie.rae",text:"Loved styling my own look here, definitely coming back with friends."},
+    {who:"@noah.w",text:"A bit small and crowded on weekends, but very cute overall.",stars:4},
+    {who:"@claire_h",text:"Worth the wait, the whole closet concept is so charming."},
+    {who:"@ゆかちゃん",text:"かわいすぎる…写真もたくさん撃てて大満足でした！",stars:5},
+    {who:"@mina_jp",text:"クローゼットの中に入る体験が新鮮で楽しかったです。"},
+    {who:"@hana.t",text:"ケーキも可愛くて美味しかったです〜",stars:5},
+    {who:"@rin88",stars:5},
+    {who:"@bokyung",stars:4},
+    {who:"@claire_p",stars:5},
+    {who:"@user_8821",stars:3},
+    {who:"@taeyeon_",stars:5},
   ],
 };
 let photoList=[];
@@ -1226,18 +1240,37 @@ function renderAlbum() {
   const track=$("album-grid");
   const list=ALBUM[albumTab];
   const guest=albumTab==="guest";
-  const card=(item,i,clone)=>{
-    const el=button("",()=>{ photoList=list; updatePhoto(i); $("lightbox").showModal(); },"album-card "+(guest?"guest":"model"));
-    if (clone) { el.setAttribute("aria-hidden","true"); el.tabIndex=-1; }
-    el.append(image(item.file,""));
-    if (guest) el.append(html("span","review",`<b>${item.who}</b>${item.text}`));
-    return el;
-  };
-  const row=make("div","","album-row");
-  list.forEach((item,i)=>row.append(card(item,i,false)));
-  list.forEach((item,i)=>row.append(card(item,i,true)));
-  row.style.setProperty("--dur",(list.length*(guest?6:4.5))+"s");
-  track.replaceChildren(row);
+  track.classList.toggle("guest-wall",guest);
+  track.classList.toggle("model-wall",!guest);
+  if (guest) {
+    const stars=(n)=>"★".repeat(n)+"☆".repeat(5-n);
+    const chip=(item)=>{
+      const el=make("div","","review-card"+(item.text?"":" stars-only"));
+      if (item.who) el.append(html("b","review-who",item.who));
+      if (item.text) el.append(html("p","review-text",item.text));
+      if (item.stars) el.append(html("span","review-stars",stars(item.stars)));
+      return el;
+    };
+    const rows=[make("div","","review-row"),make("div","","review-row rev")];
+    list.forEach((item,i)=>rows[i%2].append(chip(item)));
+    list.forEach((item,i)=>rows[i%2].append(chip(item)));
+    const wrap=make("div","","review-wall-rows");
+    rows.forEach((r)=>wrap.append(r));
+    track.replaceChildren(wrap);
+  } else {
+    const pin=(item,i,clone)=>{
+      const el=button("",()=>{ photoList=list; updatePhoto(i); $("lightbox").showModal(); },"model-pin");
+      if (clone) { el.setAttribute("aria-hidden","true"); el.tabIndex=-1; }
+      el.append(image(item.file,""));
+      return el;
+    };
+    const rows=[make("div","","model-row"),make("div","","model-row rev")];
+    list.forEach((item,i)=>rows[i%2].append(pin(item,i,false)));
+    list.forEach((item,i)=>rows[i%2].append(pin(item,i,true)));
+    const wrap=make("div","","model-wall-rows");
+    rows.forEach((r)=>wrap.append(r));
+    track.replaceChildren(wrap);
+  }
   [...$("album-tabs").children].forEach((b)=>b.setAttribute("aria-pressed",String(b.dataset.tab===albumTab)));
   $("album-note").textContent="";
 }
