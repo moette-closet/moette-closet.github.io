@@ -242,7 +242,7 @@ body[data-view=intro] .masthead { visibility: hidden; }
 #intro-scene.intro-opening-active .intro-opening { visibility: visible; }
 .intro-room { position: absolute; inset: 0; overflow: hidden; }
 .intro-room img {
-  position: absolute; left: calc(50% + var(--intro-photo-x,0px)); top: calc(50% + var(--intro-photo-y,0px)); translate: -50% -50%;
+  position: absolute; left: calc(50% + var(--intro-photo-x,0px)); top: calc(50% + var(--intro-photo-y,0px)); translate: none; transform: translate(-50%,-50%);
   width: var(--intro-photo-width,100%); height: var(--intro-photo-height,100%);
   max-width: none; display: block; object-fit: cover; object-position: var(--intro-crop,50%) 50%;
 }
