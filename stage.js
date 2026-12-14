@@ -68,7 +68,17 @@ function fitTexture(texture,max) {
 }
 function applyPhoto(loader,url,material,targetAspect,focus,onReady) {
   loader.load(url,(loaded)=>{
-    const texture=fitTexture(loaded,2048);
+    let texture=fitTexture(loaded,2048);
+    if (url.includes("collection-room")) {
+      const source=texture.image;
+      const toned=document.createElement("canvas");
+      toned.width=source.width; toned.height=source.height;
+      const ctx=toned.getContext("2d");
+      ctx.filter="saturate(.80) contrast(.92) brightness(1.03)";
+      ctx.drawImage(source,0,0);
+      texture.dispose();
+      texture=new THREE.CanvasTexture(toned);
+    }
     texture.colorSpace=THREE.SRGBColorSpace;
     texture.anisotropy=touchScreen?1:4;
     if (targetAspect) {
