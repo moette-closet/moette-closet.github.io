@@ -1380,9 +1380,9 @@ $("photo-next").onclick=()=>updatePhoto(activePhoto+1);
 const SPACE = [
   ["sp-01-entrance.webp?v=20261214","01","입구 · 옷장 문","커다란 옷장 문을 열고 들어오세요. 입구에서 주문용 태블릿을 드려요."],
   ["sp-02-archive.webp?v=20261214","02","콜렉션 아카이브","양옆 진열장에 이번 시즌 콜렉션과 컵케이크 룩이 나란히 걸려 있어요."],
-  ["sp-03-satin.webp?v=20261214","03","새틴 컵케이크 포토존","공간 한가운데, 새틴으로 지은 커다란 컵케이크 앞에서 사진을 남겨 보세요."],
-  ["sp-04-counter.webp?v=20261214","04","아틀리에 카운터","시트와 크림, 장식을 골라 나만의 컵케이크에 룩을 입혀 보세요."],
-  ["v3-diary.jpg?v=20261214","05","포토부스","옷장 모양 부스에서 네 가지 프레임 중 하나를 골라 프리쿠라를 찍어 보세요."],
+  ["sp-03-satin.webp?v=20261214","03","아카이브 홀 포토 존","아카이브 홀 한가운데, 커다란 컵케이크와 콜렉션을 배경으로 사진을 남겨 보세요."],
+  ["sp-04-counter.webp?v=20261214","04","아틀리에 카운터","시트와 크림, 장식을 선택해 나만의 컵케이크를 주문하는 곳이에요."],
+  ["v3-diary.jpg?v=20261214","05","포토부스","네 가지 프레임 중 하나를 골라 프리쿠라 사진을 촬영하고 추억을 남기는 곳이에요."],
   ["sp-05-lounge.webp?v=20261214","06","라운지 · 픽업","완성된 컵케이크는 라운지에서 맛보거나, 옷장 상자에 담아 가져가셔도 좋아요."],
 ];
 function spaceGuide() {
@@ -1447,7 +1447,9 @@ function showInvitation() {
       </svg>
       <figcaption>약도 · 실제 축척과 다를 수 있어요</figcaption>
     </figure>`));
-  ticket.append(spaceGuide(),actions(primary("일정 파일 받기",saveCalendar)));
+  const calendarButton=primary("일정 파일 받기",()=>{});
+  calendarButton.disabled=true;
+  ticket.append(spaceGuide(),actions(calendarButton));
   openWide("MOETTE POP-UP INVITATION","The Invitation",ticket);
 }
 
