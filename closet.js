@@ -840,7 +840,9 @@ $("enter").onclick=async ()=>{
       // First approach the intact photograph; then swing both doors out; finally pass the threshold.
       const approach=smooth(clamp(t/.37,0,1));
       const swing=smooth(clamp((t-.37)/.35,0,1));
-      const step=smooth(clamp((t-.66)/.34,0,1));
+      // Keep the forward movement alive as the doors finish opening. The old gap between
+      // approach and step made the camera pause for a beat, which read as a hard cut.
+      const step=smooth(clamp((t-.30)/.70,0,1));
       const scale=Math.pow(close,approach)*Math.pow(finish/close,step);
       scene.style.setProperty("--intro-scale",scale.toFixed(5));
       // The door opening sits below the room photo's center. Let that offset dissolve before
