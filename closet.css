@@ -1909,7 +1909,7 @@ html body #detail .menu-card .menu-ph::after { background-size: 13px 13px, 17px 
 html body .title-art {
   /* no drop-shadow: it was the soft pink halo that made the lettering look smeared. Crisp edges, colour only. */
   /* a tight, neutral mauve shadow under the lettering (no pink halo), so the crystal title sits on the page instead of floating */
-  filter: saturate(.55) hue-rotate(-40deg) saturate(2.3) brightness(.96) contrast(1.14) drop-shadow(0 1px 1px rgba(104,66,90,.34)) drop-shadow(0 4px 6px rgba(104,66,90,.20));
+  filter: saturate(.95) brightness(1.08) contrast(.98) drop-shadow(0 1px 1px rgba(142,108,128,.17)) drop-shadow(0 3px 5px rgba(142,108,128,.10));
 }
 
 /* The crystal title catches a few deliberate, quiet points of light. */
@@ -2112,7 +2112,7 @@ html body #detail .menu-card::after {
 html body #detail .menu-card { background: linear-gradient(180deg, #fcecf3 0%, #f9e2ec 100%) !important; background-clip: padding-box !important; }
 
 
-html body #detail[data-frame="invite"] .title-art { mix-blend-mode: multiply; filter: none; }
+html body #detail[data-frame="invite"] .title-art { mix-blend-mode: multiply; filter: brightness(1.12) drop-shadow(0 2px 3px rgba(142,108,128,.12)); }
 
 .idle-return { position: fixed; z-index: 10000; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); box-sizing: border-box; width: min(440px, calc(100vw - 32px)); padding: 20px; border: 1px solid #dcc6d2; border-radius: 18px; background: #fff8fc; color: #634854; box-shadow: 0 10px 35px #54384630; text-align: center; pointer-events: auto; }
 .idle-return p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; }
