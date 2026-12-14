@@ -639,6 +639,54 @@ async function home() {
   $("enter").focus({preventScroll:true});
 }
 
+// Reset the shared display for the next visitor after 60 seconds without interaction.
+{
+  const idleMs=60000, noticeMs=5000;
+  let lastActivity=Date.now(), warningAt=0, returning=false;
+  const notice=make("section","","idle-return");
+  notice.setAttribute("role","status");
+  const copy=make("p","잠시 후 처음 화면으로 돌아갈게요.");
+  const choices=make("div","","idle-return-actions");
+  const resume=()=>{lastActivity=Date.now(); warningAt=0; notice.remove();};
+  const returnHome=async()=>{
+    if (returning || busy) return;
+    returning=true;
+    notice.remove(); warningAt=0;
+    document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+    const frame=$("dressup");
+    frame?.removeAttribute("src");
+    await home();
+    lastActivity=Date.now(); returning=false;
+  };
+  choices.append(button("처음으로 돌아가기",returnHome,"idle-home"),button("계속 둘러보기",resume,"idle-stay"));
+  notice.append(copy,choices);
+  const activity=(event)=>{
+    if (event && notice.contains(event.target)) return;
+    resume();
+  };
+  const listen=(doc)=>{
+    for(const type of ["pointerdown","touchstart","keydown","wheel","scroll","input"])
+      doc.addEventListener(type,activity,{capture:true,passive:true});
+    doc.addEventListener("pointermove",event=>{if(event.buttons) activity(event);},{passive:true});
+  };
+  listen(document);
+  $("dressup")?.addEventListener("load",()=>{
+    try {if($("dressup").contentDocument) listen($("dressup").contentDocument);} catch {}
+  });
+  setInterval(()=>{
+    if (returning || document.hidden) return;
+    const now=Date.now();
+    if(view==="intro" && !document.querySelector("dialog[open]")) {resume(); return;}
+    if(now-lastActivity<idleMs || busy) return;
+    if(!warningAt) warningAt=now;
+    const remaining=Math.max(0,Math.ceil((noticeMs-(now-warningAt))/1000));
+    if(!remaining) {returnHome(); return;}
+    copy.textContent=remaining+"초 후 처음 화면으로 돌아갈게요.";
+    const host=[...document.querySelectorAll("dialog[open]")].pop() || document.body;
+    if(notice.parentNode!==host) host.append(notice);
+  },250);
+}
+
 function focusDoor(next) {
   if (view==="intro") startHall(next);
   else if (view==="room") leaveRoom(next);
