@@ -2025,7 +2025,7 @@ html body #detail .menu-card:focus-visible { outline: 0; }
 html body #detail .menu-board { min-width: 0; max-width: 100%; padding-inline: 8px; overflow-x: clip; }
 html body #detail :is(.menu-grid, .ing-grid) { min-width: 0; max-width: 100%; }
 html body #detail .menu-grid > *, html body #detail .ing-grid > * { min-width: 0; max-width: 100%; }
-html body #detail .menu-meta, html body #detail .menu-meta > * { min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
+html body #detail .menu-meta, html body #detail .menu-meta > * { min-width: 0; overflow-wrap: break-word; word-break: keep-all; text-wrap: pretty; }
 html body #detail .menu-tabs.is-stuck { box-shadow: none !important; max-width: 100%; }
 
 html body #detail :is(.menu-ph, .look-ph) { position: relative; background: none !important; overflow: visible; }
