@@ -519,6 +519,7 @@ function prepareRoom(next) {
   $("room-hotspots").style.opacity="";
   $("image-plane").style.transition="";
   $("scene-photo").src=room.photo;
+  $("image-world").style.setProperty("--room-photo-filter",next===1 ? "saturate(.62) contrast(.87) brightness(1.055)" : "none");
   neutralLook();
   $("image-world").style.setProperty("--crop-x",room.crop*100+"%");
   $("image-world").style.setProperty("--photo-origin","50% 49%");
